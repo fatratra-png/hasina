@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appTitle": "HASINA",
+  "navHome": "Home",
+  "@navHome": {"description": "Bottom navigation label for the home tab"},
+  "navBible": "Bible",
+  "navHymns": "Hymns",
+  "navFavorites": "Favorites",
+  "navSettings": "Settings",
+  "placeholderScreen": "This screen is coming soon.",
+  "@placeholderScreen": {"description": "Shown on tabs that are not built yet (prototype)"}
+}
