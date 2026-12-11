@@ -73,3 +73,6 @@ google-services.json
 
 # Kotlin compiler cache
 .kotlin/
+
+# Private content (hymn texts for family use only, never pushed: repo is public)
+assets/private/
