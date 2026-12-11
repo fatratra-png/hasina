@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/widgets/hasina_icon.dart';
 import '../core/widgets/placeholder_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -44,13 +45,12 @@ enum _Tab {
     };
   }
 
-  // shortcut: Material icons until the Papicons font lands in Phase 2.
-  IconData get icon => switch (this) {
-    home => Icons.home_rounded,
-    bible => Icons.menu_book_rounded,
-    hymns => Icons.music_note_rounded,
-    favorites => Icons.favorite_rounded,
-    settings => Icons.settings_rounded,
+  HasinaIcons get icon => switch (this) {
+    home => HasinaIcons.home,
+    bible => HasinaIcons.book,
+    hymns => HasinaIcons.music,
+    favorites => HasinaIcons.heart,
+    settings => HasinaIcons.gears,
   };
 }
 
@@ -70,7 +70,7 @@ class _TabShell extends StatelessWidget {
         destinations: [
           for (final tab in _Tab.values)
             NavigationDestination(
-              icon: Icon(tab.icon),
+              icon: HasinaIcon(tab.icon),
               label: tab.label(context),
             ),
         ],

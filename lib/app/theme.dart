@@ -91,6 +91,12 @@ typedef _Palette = ({
   Color error,
 });
 
+/// Interface font: designed for low-vision readers.
+const uiFontFamily = 'AtkinsonHyperlegibleNext';
+
+/// Scripture and hymn text: a serif built for long reading on screens.
+const readingFontFamily = 'Literata';
+
 ThemeData buildTheme(Brightness brightness) {
   final _Palette p = brightness == Brightness.light
       ? EncreBleue.light
@@ -112,6 +118,7 @@ ThemeData buildTheme(Brightness brightness) {
   );
 
   return ThemeData(
+    fontFamily: uiFontFamily,
     colorScheme: scheme,
     scaffoldBackgroundColor: p.background,
     extensions: [
@@ -140,6 +147,14 @@ ThemeData buildTheme(Brightness brightness) {
       backgroundColor: p.surface,
       indicatorColor: p.primary.withValues(alpha: 0.16),
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          size: 28,
+          color: states.contains(WidgetState.selected)
+              ? p.primary
+              : p.textSecondary,
+        ),
+      ),
       labelTextStyle: WidgetStatePropertyAll(
         TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.text),
       ),

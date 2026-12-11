@@ -111,7 +111,7 @@ User data references content by stable IDs (`translation:book:chapter:verse`, `c
 
 ## 11. Technical stack (to be confirmed in Phase 1)
 
-Flutter · Dart · Riverpod · Drift (SQLite + FTS5) · go_router · flutter_localizations · flutter_tts · flutter_local_notifications · shared_preferences. We will skip `connectivity_plus` and `dio` until Phase 6 and use the `http` package then. Icons ship as an icon font generated from Papicons SVGs at build time, so there is no runtime dependency.
+Flutter · Dart · Riverpod · Drift (SQLite + FTS5) · go_router · flutter_localizations · flutter_tts · flutter_local_notifications · shared_preferences. We will skip `connectivity_plus` and `dio` until Phase 6 and use the `http` package then. Icons are Papicons SVGs in `assets/icons/`, drawn with `flutter_svg` through a `HasinaIcon` widget that follows `IconTheme`. Adding an icon means dropping in an SVG, with no build tooling.
 
 **Localization caveat:** Flutter has no built-in Material translations for Malagasy (`mg`). We will supply HASINA's own strings in MG/FR/EN and fall back to French Material widget strings (dialogs, date pickers) when the UI language is Malagasy.
 
