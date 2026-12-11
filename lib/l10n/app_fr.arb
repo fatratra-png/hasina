@@ -15,7 +15,7 @@
   "settingsReadingSize": "Taille du texte de lecture",
   "textSmaller": "Réduire le texte",
   "textLarger": "Agrandir le texte",
-  "readingPreview": "L'Éternel est mon berger : je ne manquerai de rien.",
+  "readingPreview": "L’Éternel est mon berger: je ne manquerai de rien.",
   "readingPreviewRef": "Psaume 23:1",
   "largeMode": "Mode grand affichage",
   "largeModeHint": "Boutons et textes plus grands partout",
@@ -25,5 +25,14 @@
   "sampleBadge": "Exemple",
   "continueReading": "Continuer la lecture",
   "bibleLanguages": "Malgache · Français · Anglais",
-  "hymnCollections": "FFPM · Fanampiny · Antema"
+  "hymnCollections": "FFPM · Fanampiny · Antema",
+  "oldTestament": "Ancien Testament",
+  "newTestament": "Nouveau Testament",
+  "chapterCount": "{count, plural, =1{1 chapitre} other{{count} chapitres}}",
+  "chapterLabel": "Chapitre {number}",
+  "previousChapter": "Chapitre précédent",
+  "nextChapter": "Chapitre suivant",
+  "chapterUnavailable": "Ce chapitre n’est pas encore installé. Dans ce prototype, seul le Psaume 23 a son texte.",
+  "openSampleChapter": "Ouvrir le Psaume 23",
+  "translationsTitle": "Traductions"
 }

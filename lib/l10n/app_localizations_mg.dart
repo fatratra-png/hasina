@@ -56,7 +56,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get readingPreview =>
-      'Jehovah no Mpiandry ahy; tsy hanan-java-mahory aho.';
+      'Jehovah no Mpiandry ahy, tsy hanan-java-mahory aho,';
 
   @override
   String get readingPreviewRef => 'Salamo 23:1';
@@ -87,4 +87,41 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get hymnCollections => 'FFPM · Fanampiny · Antema';
+
+  @override
+  String get oldTestament => 'Testamenta Taloha';
+
+  @override
+  String get newTestament => 'Testamenta Vaovao';
+
+  @override
+  String chapterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count toko',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chapterLabel(int number) {
+    return 'Toko $number';
+  }
+
+  @override
+  String get previousChapter => 'Toko teo aloha';
+
+  @override
+  String get nextChapter => 'Toko manaraka';
+
+  @override
+  String get chapterUnavailable =>
+      'Mbola tsy misy ity toko ity. Amin’ity santionany ity, ny Salamo 23 ihany no misy soratra.';
+
+  @override
+  String get openSampleChapter => 'Sokafy ny Salamo 23';
+
+  @override
+  String get translationsTitle => 'Dika';
 }

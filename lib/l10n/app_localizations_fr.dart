@@ -56,7 +56,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get readingPreview =>
-      'L\'Éternel est mon berger : je ne manquerai de rien.';
+      'L’Éternel est mon berger: je ne manquerai de rien.';
 
   @override
   String get readingPreviewRef => 'Psaume 23:1';
@@ -87,4 +87,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hymnCollections => 'FFPM · Fanampiny · Antema';
+
+  @override
+  String get oldTestament => 'Ancien Testament';
+
+  @override
+  String get newTestament => 'Nouveau Testament';
+
+  @override
+  String chapterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chapitres',
+      one: '1 chapitre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chapterLabel(int number) {
+    return 'Chapitre $number';
+  }
+
+  @override
+  String get previousChapter => 'Chapitre précédent';
+
+  @override
+  String get nextChapter => 'Chapitre suivant';
+
+  @override
+  String get chapterUnavailable =>
+      'Ce chapitre n’est pas encore installé. Dans ce prototype, seul le Psaume 23 a son texte.';
+
+  @override
+  String get openSampleChapter => 'Ouvrir le Psaume 23';
+
+  @override
+  String get translationsTitle => 'Traductions';
 }
