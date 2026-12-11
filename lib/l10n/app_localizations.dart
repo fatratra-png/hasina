@@ -141,6 +141,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This screen is coming soon.'**
   String get placeholderScreen;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @followPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as phone'**
+  String get followPhone;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @settingsReadingSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading text size'**
+  String get settingsReadingSize;
+
+  /// No description provided for @textSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller text'**
+  String get textSmaller;
+
+  /// No description provided for @textLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get textLarger;
+
+  /// Psalm 23:1 in this language's bundled public-domain Bible, shown as a text size preview
+  ///
+  /// In en, this message translates to:
+  /// **'Yahweh is my shepherd; I shall lack nothing.'**
+  String get readingPreview;
+
+  /// No description provided for @readingPreviewRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Psalm 23:1'**
+  String get readingPreviewRef;
+
+  /// No description provided for @largeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Large mode'**
+  String get largeMode;
+
+  /// No description provided for @largeModeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger buttons and text everywhere'**
+  String get largeModeHint;
+
+  /// No description provided for @settingsLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses and sources'**
+  String get settingsLicenses;
 }
 
 class _AppLocalizationsDelegate

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hasina/app/app.dart';
 import 'package:hasina/app/locale.dart';
 import 'package:hasina/l10n/app_localizations.dart';
+
+import 'helpers.dart';
 
 void main() {
   group('resolveLocale', () {
@@ -25,22 +26,10 @@ void main() {
     });
   });
 
-  Future<void> pumpApp(WidgetTester tester, Locale locale) async {
-    tester.platformDispatcher.localesTestValue = [locale];
-    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    await tester.pumpWidget(const HasinaApp());
-    await tester.pumpAndSettle();
-  }
-
-  Finder inNavBar(String label) => find.descendant(
-    of: find.byType(NavigationBar),
-    matching: find.text(label),
-  );
-
   testWidgets('shows five labelled tabs and switches between them', (
     tester,
   ) async {
-    await pumpApp(tester, const Locale('fr'));
+    await pumpApp(tester);
 
     for (final label in [
       'Accueil',
@@ -64,7 +53,7 @@ void main() {
   });
 
   testWidgets('runs in Malagasy with French Material fallback', (tester) async {
-    await pumpApp(tester, const Locale('mg'));
+    await pumpApp(tester, locale: const Locale('mg'));
 
     expect(inNavBar('Baiboly'), findsOneWidget);
     final context = tester.element(find.byType(NavigationBar));
@@ -76,7 +65,7 @@ void main() {
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await pumpApp(tester, const Locale('mg'));
+    await pumpApp(tester, locale: const Locale('mg'));
     expect(tester.takeException(), isNull);
   });
 }

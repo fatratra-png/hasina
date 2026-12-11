@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/hasina_icon.dart';
 import '../core/widgets/placeholder_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../l10n/app_localizations.dart';
 
 /// One branch per bottom-navigation tab; each keeps its own back stack.
@@ -17,8 +18,10 @@ GoRouter createRouter() => GoRouter(
             routes: [
               GoRoute(
                 path: '/${tab.name}',
-                builder: (context, state) =>
-                    PlaceholderScreen(title: tab.label(context)),
+                builder: (context, state) => switch (tab) {
+                  _Tab.settings => const SettingsScreen(),
+                  _ => PlaceholderScreen(title: tab.label(context)),
+                },
               ),
             ],
           ),

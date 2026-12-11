@@ -29,4 +29,44 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get placeholderScreen => 'Ho avy tsy ho ela ity pejy ity.';
+
+  @override
+  String get settingsLanguage => 'Fiteny';
+
+  @override
+  String get followPhone => 'Araka ny finday';
+
+  @override
+  String get settingsAppearance => 'Endrika';
+
+  @override
+  String get themeLight => 'Mazava';
+
+  @override
+  String get themeDark => 'Maizina';
+
+  @override
+  String get settingsReadingSize => 'Haben\'ny soratra';
+
+  @override
+  String get textSmaller => 'Hampihena ny soratra';
+
+  @override
+  String get textLarger => 'Hampitombo ny soratra';
+
+  @override
+  String get readingPreview =>
+      'Jehovah no Mpiandry ahy; tsy hanan-java-mahory aho.';
+
+  @override
+  String get readingPreviewRef => 'Salamo 23:1';
+
+  @override
+  String get largeMode => 'Fampisehoana lehibe';
+
+  @override
+  String get largeModeHint => 'Bokotra sy soratra lehibe kokoa';
+
+  @override
+  String get settingsLicenses => 'Lisansy sy loharano';
 }

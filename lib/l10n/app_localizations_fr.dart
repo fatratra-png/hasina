@@ -29,4 +29,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get placeholderScreen => 'Cet écran arrive bientôt.';
+
+  @override
+  String get settingsLanguage => 'Langue';
+
+  @override
+  String get followPhone => 'Comme le téléphone';
+
+  @override
+  String get settingsAppearance => 'Apparence';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get settingsReadingSize => 'Taille du texte de lecture';
+
+  @override
+  String get textSmaller => 'Réduire le texte';
+
+  @override
+  String get textLarger => 'Agrandir le texte';
+
+  @override
+  String get readingPreview =>
+      'L\'Éternel est mon berger : je ne manquerai de rien.';
+
+  @override
+  String get readingPreviewRef => 'Psaume 23:1';
+
+  @override
+  String get largeMode => 'Mode grand affichage';
+
+  @override
+  String get largeModeHint => 'Boutons et textes plus grands partout';
+
+  @override
+  String get settingsLicenses => 'Licences et sources';
 }

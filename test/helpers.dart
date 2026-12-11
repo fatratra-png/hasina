@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hasina/app/app.dart';
+import 'package:hasina/app/preferences.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Pumps the whole app with the given system [locale] and stored prefs.
+Future<SharedPreferences> pumpApp(
+  WidgetTester tester, {
+  Locale locale = const Locale('fr'),
+  Map<String, Object> stored = const {},
+}) async {
+  tester.platformDispatcher.localesTestValue = [locale];
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+  SharedPreferences.setMockInitialValues(stored);
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: const HasinaApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return prefs;
+}
+
+Finder inNavBar(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));

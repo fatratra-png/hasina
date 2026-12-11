@@ -2,11 +2,31 @@
   "@@locale": "en",
   "appTitle": "HASINA",
   "navHome": "Home",
-  "@navHome": {"description": "Bottom navigation label for the home tab"},
+  "@navHome": {
+    "description": "Bottom navigation label for the home tab"
+  },
   "navBible": "Bible",
   "navHymns": "Hymns",
   "navFavorites": "Favorites",
   "navSettings": "Settings",
   "placeholderScreen": "This screen is coming soon.",
-  "@placeholderScreen": {"description": "Shown on tabs that are not built yet (prototype)"}
+  "@placeholderScreen": {
+    "description": "Shown on tabs that are not built yet (prototype)"
+  },
+  "settingsLanguage": "Language",
+  "followPhone": "Same as phone",
+  "settingsAppearance": "Appearance",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsReadingSize": "Reading text size",
+  "textSmaller": "Smaller text",
+  "textLarger": "Larger text",
+  "readingPreview": "Yahweh is my shepherd; I shall lack nothing.",
+  "readingPreviewRef": "Psalm 23:1",
+  "largeMode": "Large mode",
+  "largeModeHint": "Bigger buttons and text everywhere",
+  "settingsLicenses": "Licenses and sources",
+  "@readingPreview": {
+    "description": "Psalm 23:1 in this language's bundled public-domain Bible, shown as a text size preview"
+  }
 }

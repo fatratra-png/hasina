@@ -29,4 +29,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeholderScreen => 'This screen is coming soon.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get followPhone => 'Same as phone';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsReadingSize => 'Reading text size';
+
+  @override
+  String get textSmaller => 'Smaller text';
+
+  @override
+  String get textLarger => 'Larger text';
+
+  @override
+  String get readingPreview => 'Yahweh is my shepherd; I shall lack nothing.';
+
+  @override
+  String get readingPreviewRef => 'Psalm 23:1';
+
+  @override
+  String get largeMode => 'Large mode';
+
+  @override
+  String get largeModeHint => 'Bigger buttons and text everywhere';
+
+  @override
+  String get settingsLicenses => 'Licenses and sources';
 }

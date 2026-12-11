@@ -6,5 +6,18 @@
   "navHymns": "Fihirana",
   "navFavorites": "Ankafiziko",
   "navSettings": "Fikirana",
-  "placeholderScreen": "Ho avy tsy ho ela ity pejy ity."
+  "placeholderScreen": "Ho avy tsy ho ela ity pejy ity.",
+  "settingsLanguage": "Fiteny",
+  "followPhone": "Araka ny finday",
+  "settingsAppearance": "Endrika",
+  "themeLight": "Mazava",
+  "themeDark": "Maizina",
+  "settingsReadingSize": "Haben'ny soratra",
+  "textSmaller": "Hampihena ny soratra",
+  "textLarger": "Hampitombo ny soratra",
+  "readingPreview": "Jehovah no Mpiandry ahy; tsy hanan-java-mahory aho.",
+  "readingPreviewRef": "Salamo 23:1",
+  "largeMode": "Fampisehoana lehibe",
+  "largeModeHint": "Bokotra sy soratra lehibe kokoa",
+  "settingsLicenses": "Lisansy sy loharano"
 }
