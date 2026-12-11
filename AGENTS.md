@@ -6,7 +6,7 @@ Instructions for AI coding agents working in this repository. Read them before e
 
 HASINA is an **offline-first Android app built with Flutter and Dart**. It brings together the Bible (Malagasy as the primary language, plus French and English), Malagasy Protestant hymns, English text-to-speech, a daily verse, and personal space (favorites, notes, history). The primary audience includes **elderly users**.
 
-Current phase: **Phase 0, product and design discovery**. Do not implement features until the owner approves the product specification.
+Current phase: **Phase 1, technical foundation**. The product specification (`docs/product-spec.md`) is approved.
 
 ## Non-negotiables
 
