@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 import '../core/widgets/hasina_icon.dart';
 
 /// HASINA colors that [ColorScheme] has no slot for.
