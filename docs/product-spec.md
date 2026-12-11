@@ -87,7 +87,7 @@ The app has no logo and no generated icon. The UI shows the text wordmark "HASIN
 | World English Bible (EN) | eBible.org `engwebp` | Public domain | ✅ usable |
 | Modern Malagasy Bible (1965 revision, used in churches) | Bible Society of Madagascar | Copyrighted | ❓ needs permission |
 | FFPM hymnal | FFPM | Unknown, presumed copyrighted | ✅ private use only, kept out of git |
-| Fihirana Fanampiny, Antema | Unknown | Unknown | ❓ needs research |
+| Fihirana Fanampiny, Antema | Unknown | Unknown | ✅ required. Private use only, kept out of git |
 
 **Malagasy Bible:** the 1865 text uses older spelling and wording than the Bible read in churches today. ✅ The owner accepted it, so the modern text is out of scope.
 
@@ -96,7 +96,7 @@ The app has no logo and no generated icon. The UI shows the text wordmark "HASIN
 - They are **never committed** to this repository, because it is **public** on GitHub. They live in a git-ignored folder (`assets/private/`) and are bundled only into the owner's local build.
 - The repository ships only labeled placeholder hymns, so a fresh clone still builds and runs.
 - If HASINA is ever shared beyond the family, written permission from FFPM is needed first.
-- Hymn texts come from a source the owner provides. They are never scraped from websites.
+- Hymn texts are never scraped from websites. HASINA defines a documented hymn package format (JSON). The owner drops a package file into `assets/private/` before building. In Phase 4, Settings also gets an in-app **hymn editor and import** so the family can add or correct hymns directly on the phone.
 
 Every bundled package carries `source`, `rightsHolder`, `license`, and `attribution`. These are shown in Settings → Licenses and sources.
 
@@ -143,5 +143,4 @@ assets/
 
 ## 12. Open questions
 
-1. ❓ Hymn source: where do the hymn texts come from (a file, a printed hymnal to type, an existing app the owner uses)?
-2. ❓ Fihirana Fanampiny and Antema: are they needed, or is FFPM enough for now?
+None. Phase 0 is ready for approval.
