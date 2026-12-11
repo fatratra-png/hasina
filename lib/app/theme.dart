@@ -121,6 +121,11 @@ ThemeData buildTheme(Brightness brightness) {
     fontFamily: uiFontFamily,
     colorScheme: scheme,
     scaffoldBackgroundColor: p.background,
+    appBarTheme: AppBarThemeData(
+      backgroundColor: p.background,
+      foregroundColor: p.text,
+      surfaceTintColor: Colors.transparent,
+    ),
     extensions: [
       HasinaColors(
         background: p.background,

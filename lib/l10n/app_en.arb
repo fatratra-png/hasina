@@ -28,5 +28,14 @@
   "settingsLicenses": "Licenses and sources",
   "@readingPreview": {
     "description": "Psalm 23:1 in this language's bundled public-domain Bible, shown as a text size preview"
+  },
+  "homeWelcome": "Welcome",
+  "verseOfTheDay": "Verse of the day",
+  "sampleBadge": "Sample",
+  "continueReading": "Continue reading",
+  "bibleLanguages": "Malagasy · French · English",
+  "hymnCollections": "FFPM · Fanampiny · Antema",
+  "@sampleBadge": {
+    "description": "Marks placeholder content shown before real content exists"
   }
 }
