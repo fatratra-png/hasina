@@ -26,6 +26,13 @@ Current phase: **Phase 0, product and design discovery**. Do not implement featu
 - Every interactive element has `Semantics` and a label. Every navigation item has a text label, never an icon alone.
 - No feature is reachable only through a complex gesture. Offer an optional Large Mode, and persist accessibility preferences.
 
+## Icons
+
+- Use **[Papicons](https://github.com/PapillonApp/Papicons)** (MIT): filled, rounded icons that stay readable at large sizes. Do not use the default Material icons.
+- Use only the icons the app needs. Copy their SVGs into the repo and add the Papicons `LICENSE` next to them. Never ship brand icons (Papillon, Pronote, Skolengo, EcoleDirecte, Apple).
+- When an icon is missing (for example book, music note, share, skip previous/next), draw it in the same style: a 24×24 grid, solid fill, rounded corners. Never fall back to a different library.
+- Every icon has a visible text label or a `Semantics` label. An icon is never the only cue.
+
 ## Stack (each dependency must be justified)
 
 Flutter (Android first) · Dart · Riverpod · Drift (SQLite) · go_router · flutter_local_notifications · flutter_tts · shared_preferences · flutter_lints. Add a package only when the SDK or an existing package can't do the job.
