@@ -69,4 +69,22 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsLicenses => 'Lisansy sy loharano';
+
+  @override
+  String get homeWelcome => 'Tongasoa';
+
+  @override
+  String get verseOfTheDay => 'Andininy anio';
+
+  @override
+  String get sampleBadge => 'Ohatra';
+
+  @override
+  String get continueReading => 'Hanohy hamaky';
+
+  @override
+  String get bibleLanguages => 'Malagasy · Frantsay · Anglisy';
+
+  @override
+  String get hymnCollections => 'FFPM · Fanampiny · Antema';
 }

@@ -69,4 +69,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsLicenses => 'Licences et sources';
+
+  @override
+  String get homeWelcome => 'Bienvenue';
+
+  @override
+  String get verseOfTheDay => 'Verset du jour';
+
+  @override
+  String get sampleBadge => 'Exemple';
+
+  @override
+  String get continueReading => 'Continuer la lecture';
+
+  @override
+  String get bibleLanguages => 'Malgache · Français · Anglais';
+
+  @override
+  String get hymnCollections => 'FFPM · Fanampiny · Antema';
 }

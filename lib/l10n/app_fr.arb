@@ -19,5 +19,11 @@
   "readingPreviewRef": "Psaume 23:1",
   "largeMode": "Mode grand affichage",
   "largeModeHint": "Boutons et textes plus grands partout",
-  "settingsLicenses": "Licences et sources"
+  "settingsLicenses": "Licences et sources",
+  "homeWelcome": "Bienvenue",
+  "verseOfTheDay": "Verset du jour",
+  "sampleBadge": "Exemple",
+  "continueReading": "Continuer la lecture",
+  "bibleLanguages": "Malgache · Français · Anglais",
+  "hymnCollections": "FFPM · Fanampiny · Antema"
 }

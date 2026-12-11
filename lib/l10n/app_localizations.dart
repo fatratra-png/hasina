@@ -219,6 +219,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licenses and sources'**
   String get settingsLicenses;
+
+  /// No description provided for @homeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeWelcome;
+
+  /// No description provided for @verseOfTheDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse of the day'**
+  String get verseOfTheDay;
+
+  /// Marks placeholder content shown before real content exists
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get sampleBadge;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get continueReading;
+
+  /// No description provided for @bibleLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Malagasy · French · English'**
+  String get bibleLanguages;
+
+  /// No description provided for @hymnCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'FFPM · Fanampiny · Antema'**
+  String get hymnCollections;
 }
 
 class _AppLocalizationsDelegate

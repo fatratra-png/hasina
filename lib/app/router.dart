@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/hasina_icon.dart';
 import '../core/widgets/placeholder_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -19,6 +20,7 @@ GoRouter createRouter() => GoRouter(
               GoRoute(
                 path: '/${tab.name}',
                 builder: (context, state) => switch (tab) {
+                  _Tab.home => const HomeScreen(),
                   _Tab.settings => const SettingsScreen(),
                   _ => PlaceholderScreen(title: tab.label(context)),
                 },
