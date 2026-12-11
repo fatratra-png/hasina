@@ -46,3 +46,27 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Linux / editors
+*~
+.directory
+Thumbs.db
+
+# Older Flutter plugin list
+.flutter-plugins
+
+# Secrets & signing — never commit (also covered in android/.gitignore)
+.env
+.env.*
+*.jks
+*.keystore
+key.properties
+local.properties
+google-services.json
+
+# Release artifacts built outside /build
+*.apk
+*.aab
+
+# Claude Code local settings
+.claude/settings.local.json
