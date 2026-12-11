@@ -6,5 +6,18 @@
   "navHymns": "Cantiques",
   "navFavorites": "Favoris",
   "navSettings": "Réglages",
-  "placeholderScreen": "Cet écran arrive bientôt."
+  "placeholderScreen": "Cet écran arrive bientôt.",
+  "settingsLanguage": "Langue",
+  "followPhone": "Comme le téléphone",
+  "settingsAppearance": "Apparence",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "settingsReadingSize": "Taille du texte de lecture",
+  "textSmaller": "Réduire le texte",
+  "textLarger": "Agrandir le texte",
+  "readingPreview": "L'Éternel est mon berger : je ne manquerai de rien.",
+  "readingPreviewRef": "Psaume 23:1",
+  "largeMode": "Mode grand affichage",
+  "largeModeHint": "Boutons et textes plus grands partout",
+  "settingsLicenses": "Licences et sources"
 }
