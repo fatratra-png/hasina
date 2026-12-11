@@ -48,14 +48,15 @@ flutter test
 flutter run            # physical device: Motorola G Stylus (exact model to be confirmed)
 ```
 
-Before proposing a change, `flutter analyze` and `flutter test` must pass.
+Before proposing a change, `flutter analyze` and `flutter test` must pass. CI (`.github/workflows/ci.yml`) runs on every PR: generated code up to date, `dart format`, `flutter analyze`, `flutter test`, and an arm64 release build.
 
 ## Git workflow (strict)
 
 - **Never commit or push to `main`.** One task = one branch = one focused PR to `main`.
 - Branch prefixes: `feat/`, `fix/`, `refactor/`, `docs/`, `test/`, `chore/`, `build/`, `design/`.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) and are written in **English only**.
-- **Never merge.** The owner merges after explicit approval. No force-push, no destructive reset, no history rewriting, no branch deletion without permission.
+- **Merging:** the agent may squash-merge its own PR into `main` **only after CI is green** on the latest commit. Never merge a red or pending PR, and never bypass CI. Product decisions still need the owner's approval before the work starts.
+- No force-push, no destructive reset, no history rewriting, no branch deletion without permission.
 - Before starting, check the current branch and the working tree. Never overwrite uncommitted changes.
 - Never commit secrets (keystore, `key.properties`, `.env`). See `.gitignore`.
 - Every PR includes: summary, technical details, files changed, testing instructions, screenshots (UI), known limitations, and migration notes (DB).
