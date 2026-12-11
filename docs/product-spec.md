@@ -1,6 +1,6 @@
 # HASINA — Product specification (Phase 0)
 
-Status: **draft, awaiting owner approval.** Decisions marked ✅ have been approved. Decisions marked ❓ are still open.
+Status: **draft, awaiting owner approval** (updated with answers from 2026-12-11). Decisions marked ✅ have been approved. Decisions marked ❓ are still open.
 
 ## 1. Product
 
@@ -18,7 +18,10 @@ HASINA is a personal spiritual library for Android that works **entirely offline
 | Icons | ✅ Papicons (MIT). Missing icons are drawn in the same style. |
 | Device target | ✅ Any Android phone, not one specific model (§7) |
 | Install size budget | ✅ ≤ 150 MB installed, with a hard ceiling of 200 MB |
-| FR / EN Bibles | ✅ Louis Segond 1910, KJV, and WEB (public domain, §8) |
+| FR / EN Bibles | ✅ Louis Segond 1910, KJV, and WEB (public domain, §8). **WEB is the default English Bible.** |
+| Malagasy Bible | ✅ 1865 text (public domain), despite its older spelling |
+| Audience | ✅ **Private family use** (the owner's grandmother). No store release, no public distribution. |
+| Daily verse | ✅ A curated list of 366 verses, chosen with the owner |
 
 ## 3. Navigation and screen inventory
 
@@ -83,12 +86,17 @@ The app has no logo and no generated icon. The UI shows the text wordmark "HASIN
 | King James Version (EN) | eBible.org `eng-kjv2006` | Public domain | ✅ usable |
 | World English Bible (EN) | eBible.org `engwebp` | Public domain | ✅ usable |
 | Modern Malagasy Bible (1965 revision, used in churches) | Bible Society of Madagascar | Copyrighted | ❓ needs permission |
-| FFPM hymnal | FFPM | Unknown, presumed copyrighted | ❓ needs permission |
+| FFPM hymnal | FFPM | Unknown, presumed copyrighted | ✅ private use only, kept out of git |
 | Fihirana Fanampiny, Antema | Unknown | Unknown | ❓ needs research |
 
-**Malagasy Bible:** the 1865 text uses older spelling and wording than the Bible read in churches today. Users may notice the difference. The modern text requires an agreement with the Bible Society of Madagascar.
+**Malagasy Bible:** the 1865 text uses older spelling and wording than the Bible read in churches today. ✅ The owner accepted it, so the modern text is out of scope.
 
-**Hymns:** religious content is **not** automatically free of rights. Under Malagasy law (Loi n° 94-036), each text is protected during its author's lifetime and for decades after their death, and the hymnal as a compilation, including its numbering and revisions, can be protected too. Many FFPM hymns are 19th-century works, but some are recent. Until written permission is obtained from FFPM, hymns are **placeholders, clearly labeled**. Proposed action: send a permission request letter to FFPM (draft to be prepared).
+**Hymns:** religious content is **not** automatically free of rights. Under Malagasy law (Loi n° 94-036), each text is protected during its author's lifetime and for decades after their death, and the hymnal as a compilation, including its numbering and revisions, can be protected too. Many FFPM hymns are 19th-century works, but some are recent. ✅ HASINA is for **private family use only**: one user, no store release, no public distribution. Hymn texts are therefore treated as private content:
+
+- They are **never committed** to this repository, because it is **public** on GitHub. They live in a git-ignored folder (`assets/private/`) and are bundled only into the owner's local build.
+- The repository ships only labeled placeholder hymns, so a fresh clone still builds and runs.
+- If HASINA is ever shared beyond the family, written permission from FFPM is needed first.
+- Hymn texts come from a source the owner provides. They are never scraped from websites.
 
 Every bundled package carries `source`, `rightsHolder`, `license`, and `attribution`. These are shown in Settings → Licenses and sources.
 
@@ -135,7 +143,5 @@ assets/
 
 ## 12. Open questions
 
-1. ❓ Should we contact the Bible Society of Madagascar for the modern Malagasy text, or accept the 1865 text?
-2. ❓ Should we send a permission request to FFPM? Do you know someone there?
-3. ❓ Daily verse: should we use a curated list of 366 verses (proposal: we write it together), or a random verse?
-4. ❓ Default English Bible: KJV (traditional) or WEB (modern English)?
+1. ❓ Hymn source: where do the hymn texts come from (a file, a printed hymnal to type, an existing app the owner uses)?
+2. ❓ Fihirana Fanampiny and Antema: are they needed, or is FFPM enough for now?
