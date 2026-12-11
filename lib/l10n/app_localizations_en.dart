@@ -55,7 +55,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get textLarger => 'Larger text';
 
   @override
-  String get readingPreview => 'Yahweh is my shepherd; I shall lack nothing.';
+  String get readingPreview => 'The LORD is my shepherd; I shall lack nothing.';
 
   @override
   String get readingPreviewRef => 'Psalm 23:1';
@@ -86,4 +86,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hymnCollections => 'FFPM · Fanampiny · Antema';
+
+  @override
+  String get oldTestament => 'Old Testament';
+
+  @override
+  String get newTestament => 'New Testament';
+
+  @override
+  String chapterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chapters',
+      one: '1 chapter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chapterLabel(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String get previousChapter => 'Previous chapter';
+
+  @override
+  String get nextChapter => 'Next chapter';
+
+  @override
+  String get chapterUnavailable =>
+      'This chapter is not installed yet. In this prototype, only Psalm 23 has text.';
+
+  @override
+  String get openSampleChapter => 'Open Psalm 23';
+
+  @override
+  String get translationsTitle => 'Translations';
 }

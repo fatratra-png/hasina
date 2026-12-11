@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../core/widgets/hasina_icon.dart';
+
 /// HASINA colors that [ColorScheme] has no slot for.
 @immutable
 class HasinaColors extends ThemeExtension<HasinaColors> {
@@ -121,6 +123,10 @@ ThemeData buildTheme(Brightness brightness) {
     fontFamily: uiFontFamily,
     colorScheme: scheme,
     scaffoldBackgroundColor: p.background,
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (context) =>
+          const HasinaIcon(HasinaIcons.chevronLeft, size: 28),
+    ),
     appBarTheme: AppBarThemeData(
       backgroundColor: p.background,
       foregroundColor: p.text,

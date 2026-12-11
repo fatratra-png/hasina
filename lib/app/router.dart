@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../core/widgets/hasina_icon.dart';
 import '../core/widgets/placeholder_screen.dart';
+import '../features/bible/bible_screens.dart';
+import '../features/bible/books.dart';
 import '../features/home/home_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -21,9 +23,11 @@ GoRouter createRouter() => GoRouter(
                 path: '/${tab.name}',
                 builder: (context, state) => switch (tab) {
                   _Tab.home => const HomeScreen(),
+                  _Tab.bible => const BooksScreen(),
                   _Tab.settings => const SettingsScreen(),
                   _ => PlaceholderScreen(title: tab.label(context)),
                 },
+                routes: tab == _Tab.bible ? _bibleRoutes : const [],
               ),
             ],
           ),
@@ -31,6 +35,42 @@ GoRouter createRouter() => GoRouter(
     ),
   ],
 );
+
+BibleBook? _book(GoRouterState state) {
+  final id = int.tryParse(state.pathParameters['book'] ?? '');
+  return id != null && id >= 1 && id <= bibleBooks.length
+      ? bibleBooks[id - 1]
+      : null;
+}
+
+int? _chapter(GoRouterState state, BibleBook book) {
+  final c = int.tryParse(state.pathParameters['chapter'] ?? '');
+  return c != null && c >= 1 && c <= book.chapters ? c : null;
+}
+
+/// `/bible/:book/:chapter`; unknown books or chapters fall back to `/bible`.
+final _bibleRoutes = [
+  GoRoute(
+    path: ':book',
+    redirect: (context, state) => _book(state) == null ? '/bible' : null,
+    builder: (context, state) => ChaptersScreen(book: _book(state)!),
+    routes: [
+      GoRoute(
+        path: ':chapter',
+        redirect: (context, state) {
+          final book = _book(state);
+          return book == null || _chapter(state, book) == null
+              ? '/bible'
+              : null;
+        },
+        builder: (context, state) {
+          final book = _book(state)!;
+          return ReaderScreen(book: book, chapter: _chapter(state, book)!);
+        },
+      ),
+    ],
+  ),
+];
 
 enum _Tab {
   home,

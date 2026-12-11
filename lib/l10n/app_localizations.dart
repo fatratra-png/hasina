@@ -193,7 +193,7 @@ abstract class AppLocalizations {
   /// Psalm 23:1 in this language's bundled public-domain Bible, shown as a text size preview
   ///
   /// In en, this message translates to:
-  /// **'Yahweh is my shepherd; I shall lack nothing.'**
+  /// **'The LORD is my shepherd; I shall lack nothing.'**
   String get readingPreview;
 
   /// No description provided for @readingPreviewRef.
@@ -255,6 +255,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'FFPM · Fanampiny · Antema'**
   String get hymnCollections;
+
+  /// No description provided for @oldTestament.
+  ///
+  /// In en, this message translates to:
+  /// **'Old Testament'**
+  String get oldTestament;
+
+  /// No description provided for @newTestament.
+  ///
+  /// In en, this message translates to:
+  /// **'New Testament'**
+  String get newTestament;
+
+  /// No description provided for @chapterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 chapter} other{{count} chapters}}'**
+  String chapterCount(int count);
+
+  /// No description provided for @chapterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String chapterLabel(int number);
+
+  /// No description provided for @previousChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous chapter'**
+  String get previousChapter;
+
+  /// No description provided for @nextChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapter'**
+  String get nextChapter;
+
+  /// No description provided for @chapterUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter is not installed yet. In this prototype, only Psalm 23 has text.'**
+  String get chapterUnavailable;
+
+  /// No description provided for @openSampleChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Psalm 23'**
+  String get openSampleChapter;
+
+  /// No description provided for @translationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations'**
+  String get translationsTitle;
 }
 
 class _AppLocalizationsDelegate

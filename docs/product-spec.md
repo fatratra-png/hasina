@@ -86,6 +86,8 @@ The app has no logo and no generated icon. The UI shows the text wordmark "HASIN
 | FFPM hymnal | FFPM | Unknown, presumed copyrighted | ❓ needs permission |
 | Fihirana Fanampiny, Antema | Unknown | Unknown | ❓ needs research |
 
+**Versification:** the Mg1865 module uses the German versification, while LSG and WEB follow the KJV scheme (for example, Joel has 4 chapters in Mg1865 and 3 in LSG/WEB). Phase 3 must store each translation's own structure and map verses between schemes for parallel reading.
+
 **Malagasy Bible:** the 1865 text uses older spelling and wording than the Bible read in churches today. Users may notice the difference. The modern text requires an agreement with the Bible Society of Madagascar.
 
 **Hymns:** religious content is **not** automatically free of rights. Under Malagasy law (Loi n° 94-036), each text is protected during its author's lifetime and for decades after their death, and the hymnal as a compilation, including its numbering and revisions, can be protected too. Many FFPM hymns are 19th-century works, but some are recent. Until written permission is obtained from FFPM, hymns are **placeholders, clearly labeled**. Proposed action: send a permission request letter to FFPM (draft to be prepared).

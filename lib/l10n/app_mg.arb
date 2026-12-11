@@ -15,7 +15,7 @@
   "settingsReadingSize": "Haben'ny soratra",
   "textSmaller": "Hampihena ny soratra",
   "textLarger": "Hampitombo ny soratra",
-  "readingPreview": "Jehovah no Mpiandry ahy; tsy hanan-java-mahory aho.",
+  "readingPreview": "Jehovah no Mpiandry ahy, tsy hanan-java-mahory aho,",
   "readingPreviewRef": "Salamo 23:1",
   "largeMode": "Fampisehoana lehibe",
   "largeModeHint": "Bokotra sy soratra lehibe kokoa",
@@ -25,5 +25,14 @@
   "sampleBadge": "Ohatra",
   "continueReading": "Hanohy hamaky",
   "bibleLanguages": "Malagasy · Frantsay · Anglisy",
-  "hymnCollections": "FFPM · Fanampiny · Antema"
+  "hymnCollections": "FFPM · Fanampiny · Antema",
+  "oldTestament": "Testamenta Taloha",
+  "newTestament": "Testamenta Vaovao",
+  "chapterCount": "{count, plural, other{{count} toko}}",
+  "chapterLabel": "Toko {number}",
+  "previousChapter": "Toko teo aloha",
+  "nextChapter": "Toko manaraka",
+  "chapterUnavailable": "Mbola tsy misy ity toko ity. Amin’ity santionany ity, ny Salamo 23 ihany no misy soratra.",
+  "openSampleChapter": "Sokafy ny Salamo 23",
+  "translationsTitle": "Dika"
 }

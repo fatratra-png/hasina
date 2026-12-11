@@ -21,7 +21,7 @@
   "settingsReadingSize": "Reading text size",
   "textSmaller": "Smaller text",
   "textLarger": "Larger text",
-  "readingPreview": "Yahweh is my shepherd; I shall lack nothing.",
+  "readingPreview": "The LORD is my shepherd; I shall lack nothing.",
   "readingPreviewRef": "Psalm 23:1",
   "largeMode": "Large mode",
   "largeModeHint": "Bigger buttons and text everywhere",
@@ -37,5 +37,28 @@
   "hymnCollections": "FFPM · Fanampiny · Antema",
   "@sampleBadge": {
     "description": "Marks placeholder content shown before real content exists"
+  },
+  "oldTestament": "Old Testament",
+  "newTestament": "New Testament",
+  "chapterCount": "{count, plural, =1{1 chapter} other{{count} chapters}}",
+  "chapterLabel": "Chapter {number}",
+  "previousChapter": "Previous chapter",
+  "nextChapter": "Next chapter",
+  "chapterUnavailable": "This chapter is not installed yet. In this prototype, only Psalm 23 has text.",
+  "openSampleChapter": "Open Psalm 23",
+  "translationsTitle": "Translations",
+  "@chapterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@chapterLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   }
 }
