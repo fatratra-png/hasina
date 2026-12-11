@@ -34,5 +34,15 @@
   "nextChapter": "Chapitre suivant",
   "chapterUnavailable": "Ce chapitre n’est pas encore installé. Dans ce prototype, seul le Psaume 23 a son texte.",
   "openSampleChapter": "Ouvrir le Psaume 23",
-  "translationsTitle": "Traductions"
+  "translationsTitle": "Traductions",
+  "hymnSearchHint": "Numéro, titre ou paroles",
+  "allCollections": "Tous",
+  "noHymnFound": "Aucun cantique trouvé.",
+  "chorus": "Refrain",
+  "verseLabel": "Couplet {number}",
+  "previousHymn": "Cantique précédent",
+  "nextHymn": "Cantique suivant",
+  "fullScreen": "Plein écran",
+  "exitFullScreen": "Quitter le plein écran",
+  "sampleHymnsNotice": "Cantiques d’exemple : les vrais cantiques sont ajoutés en privé sur le téléphone."
 }

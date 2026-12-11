@@ -60,5 +60,22 @@
         "type": "int"
       }
     }
+  },
+  "hymnSearchHint": "Number, title or words",
+  "allCollections": "All",
+  "noHymnFound": "No hymn found.",
+  "chorus": "Chorus",
+  "verseLabel": "Verse {number}",
+  "previousHymn": "Previous hymn",
+  "nextHymn": "Next hymn",
+  "fullScreen": "Full screen",
+  "exitFullScreen": "Exit full screen",
+  "sampleHymnsNotice": "Sample hymns: real hymns are added privately on the phone.",
+  "@verseLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   }
 }

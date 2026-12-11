@@ -309,6 +309,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Translations'**
   String get translationsTitle;
+
+  /// No description provided for @hymnSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Number, title or words'**
+  String get hymnSearchHint;
+
+  /// No description provided for @allCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allCollections;
+
+  /// No description provided for @noHymnFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No hymn found.'**
+  String get noHymnFound;
+
+  /// No description provided for @chorus.
+  ///
+  /// In en, this message translates to:
+  /// **'Chorus'**
+  String get chorus;
+
+  /// No description provided for @verseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse {number}'**
+  String verseLabel(int number);
+
+  /// No description provided for @previousHymn.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous hymn'**
+  String get previousHymn;
+
+  /// No description provided for @nextHymn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next hymn'**
+  String get nextHymn;
+
+  /// No description provided for @fullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get fullScreen;
+
+  /// No description provided for @exitFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit full screen'**
+  String get exitFullScreen;
+
+  /// No description provided for @sampleHymnsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample hymns: real hymns are added privately on the phone.'**
+  String get sampleHymnsNotice;
 }
 
 class _AppLocalizationsDelegate

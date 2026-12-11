@@ -124,4 +124,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get translationsTitle => 'Translations';
+
+  @override
+  String get hymnSearchHint => 'Number, title or words';
+
+  @override
+  String get allCollections => 'All';
+
+  @override
+  String get noHymnFound => 'No hymn found.';
+
+  @override
+  String get chorus => 'Chorus';
+
+  @override
+  String verseLabel(int number) {
+    return 'Verse $number';
+  }
+
+  @override
+  String get previousHymn => 'Previous hymn';
+
+  @override
+  String get nextHymn => 'Next hymn';
+
+  @override
+  String get fullScreen => 'Full screen';
+
+  @override
+  String get exitFullScreen => 'Exit full screen';
+
+  @override
+  String get sampleHymnsNotice =>
+      'Sample hymns: real hymns are added privately on the phone.';
 }

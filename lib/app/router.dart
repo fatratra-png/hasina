@@ -6,6 +6,7 @@ import '../core/widgets/placeholder_screen.dart';
 import '../features/bible/bible_screens.dart';
 import '../features/bible/books.dart';
 import '../features/home/home_screen.dart';
+import '../features/hymns/hymn_screens.dart';
 import '../features/settings/settings_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -24,17 +25,45 @@ GoRouter createRouter() => GoRouter(
                 builder: (context, state) => switch (tab) {
                   _Tab.home => const HomeScreen(),
                   _Tab.bible => const BooksScreen(),
+                  _Tab.hymns => const HymnsScreen(),
                   _Tab.settings => const SettingsScreen(),
                   _ => PlaceholderScreen(title: tab.label(context)),
                 },
-                routes: tab == _Tab.bible ? _bibleRoutes : const [],
+                routes: switch (tab) {
+                  _Tab.bible => _bibleRoutes,
+                  _Tab.hymns => [
+                    GoRoute(
+                      path: ':collection/:number',
+                      redirect: _validHymn,
+                      builder: (context, state) => HymnReaderScreen(
+                        collectionId: state.pathParameters['collection']!,
+                        number: int.parse(state.pathParameters['number']!),
+                      ),
+                    ),
+                  ],
+                  _ => const [],
+                },
               ),
             ],
           ),
       ],
     ),
+    // Outside the shell so it covers the navigation bar.
+    GoRoute(
+      path: '/hymn-full/:collection/:number',
+      redirect: _validHymn,
+      builder: (context, state) => HymnFullScreen(
+        collectionId: state.pathParameters['collection']!,
+        number: int.parse(state.pathParameters['number']!),
+      ),
+    ),
   ],
 );
+
+String? _validHymn(BuildContext context, GoRouterState state) {
+  final n = int.tryParse(state.pathParameters['number'] ?? '');
+  return n == null || n < 1 ? '/hymns' : null;
+}
 
 BibleBook? _book(GoRouterState state) {
   final id = int.tryParse(state.pathParameters['book'] ?? '');

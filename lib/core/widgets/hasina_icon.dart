@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 /// Icons bundled in `assets/icons/`: Papicons (MIT) plus HASINA's own
-/// icons drawn in the same style (book, music, skipNext, skipPrevious).
+/// icons drawn in the same style (book, expand, music, skipNext,
+/// skipPrevious).
 enum HasinaIcons {
   accessibility,
   add,
@@ -16,6 +17,7 @@ enum HasinaIcons {
   clock,
   copy,
   cross,
+  expand,
   font,
   gears,
   globe,
