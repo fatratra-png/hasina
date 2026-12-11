@@ -34,5 +34,15 @@
   "nextChapter": "Toko manaraka",
   "chapterUnavailable": "Mbola tsy misy ity toko ity. Amin’ity santionany ity, ny Salamo 23 ihany no misy soratra.",
   "openSampleChapter": "Sokafy ny Salamo 23",
-  "translationsTitle": "Dika"
+  "translationsTitle": "Dika",
+  "hymnSearchHint": "Laharana, lohateny na tononkira",
+  "allCollections": "Rehetra",
+  "noHymnFound": "Tsy nisy hira hita.",
+  "chorus": "Fiverenany",
+  "verseLabel": "Andininy {number}",
+  "previousHymn": "Hira teo aloha",
+  "nextHymn": "Hira manaraka",
+  "fullScreen": "Efijery feno",
+  "exitFullScreen": "Hiala amin’ny efijery feno",
+  "sampleHymnsNotice": "Hira santionany: ampidirina manokana ao amin’ny finday ny tena hira."
 }

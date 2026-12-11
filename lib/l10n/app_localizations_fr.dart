@@ -125,4 +125,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get translationsTitle => 'Traductions';
+
+  @override
+  String get hymnSearchHint => 'Numéro, titre ou paroles';
+
+  @override
+  String get allCollections => 'Tous';
+
+  @override
+  String get noHymnFound => 'Aucun cantique trouvé.';
+
+  @override
+  String get chorus => 'Refrain';
+
+  @override
+  String verseLabel(int number) {
+    return 'Couplet $number';
+  }
+
+  @override
+  String get previousHymn => 'Cantique précédent';
+
+  @override
+  String get nextHymn => 'Cantique suivant';
+
+  @override
+  String get fullScreen => 'Plein écran';
+
+  @override
+  String get exitFullScreen => 'Quitter le plein écran';
+
+  @override
+  String get sampleHymnsNotice =>
+      'Cantiques d’exemple : les vrais cantiques sont ajoutés en privé sur le téléphone.';
 }

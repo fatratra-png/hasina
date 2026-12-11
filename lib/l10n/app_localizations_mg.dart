@@ -124,4 +124,37 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get translationsTitle => 'Dika';
+
+  @override
+  String get hymnSearchHint => 'Laharana, lohateny na tononkira';
+
+  @override
+  String get allCollections => 'Rehetra';
+
+  @override
+  String get noHymnFound => 'Tsy nisy hira hita.';
+
+  @override
+  String get chorus => 'Fiverenany';
+
+  @override
+  String verseLabel(int number) {
+    return 'Andininy $number';
+  }
+
+  @override
+  String get previousHymn => 'Hira teo aloha';
+
+  @override
+  String get nextHymn => 'Hira manaraka';
+
+  @override
+  String get fullScreen => 'Efijery feno';
+
+  @override
+  String get exitFullScreen => 'Hiala amin’ny efijery feno';
+
+  @override
+  String get sampleHymnsNotice =>
+      'Hira santionany: ampidirina manokana ao amin’ny finday ny tena hira.';
 }
