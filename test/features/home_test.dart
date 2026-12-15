@@ -9,7 +9,7 @@ void main() {
   ) async {
     await pumpApp(tester);
 
-    expect(find.text('HASINA'), findsOneWidget);
+    expect(find.bySemanticsLabel('HASINA'), findsOneWidget);
     expect(find.textContaining('(Exemple)'), findsOneWidget);
     expect(find.text('Continuer la lecture'), findsOneWidget);
 

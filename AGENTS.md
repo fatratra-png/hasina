@@ -17,7 +17,7 @@ Phase 2 status:
 
 1. **Offline first.** Every core feature works with no network. No backend is mandatory. The network is used only for *optional* content updates, and only after the user agrees. Never download or execute application code.
 2. **Personal data is never lost.** Keep content (Bible, hymns) and user data (favorites, notes, history) in separate stores. A content update must never touch user data, and it must apply as a transaction with rollback.
-3. **No invented branding.** Do not create, generate, or commit a logo, launcher icon, or religious symbol. Use a plain text wordmark, "HASINA", isolated in a single widget.
+3. **No invented branding.** The logo is the owner's (supplied 2026-12-15): `assets/logo/hasina-wordmark.png`, the launcher icons and `docs/images/logo-horizontal.png` are derived from it. Never create, generate, or redraw a logo, launcher icon, or religious symbol. The logo is shown only through the `Wordmark` widget.
 4. **The owner chooses the colors.** Do not settle the palette alone. Once a palette is approved, all colors live in the theme (`ThemeData` / `ColorScheme` / `ThemeExtension`). Never hardcode a color in a widget.
 5. **Licensing.** Never scrape or bundle a Bible translation or hymn collection without verified redistribution rights. Record the source, rights holder, license, and attribution for each one. Until rights are confirmed, use clearly labeled placeholder content.
 6. **No fake features.** A static mockup must be labeled as a prototype. Never claim something was tested unless it actually was.

@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// Text-only brand mark. Swap the body for the owner's logo when it is
-/// provided (Phase 8); screens use this widget, never their own branding.
+/// The owner's HASINA logo, tinted with the theme's primary color so it
+/// follows light and dark mode. Screens use this widget, never their own
+/// branding.
 class Wordmark extends StatelessWidget {
-  const Wordmark({super.key});
+  const Wordmark({super.key, this.height = 28});
+
+  final double height;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Text(
-      'HASINA',
-      style: theme.textTheme.titleLarge?.copyWith(
-        letterSpacing: 3,
-        color: theme.colorScheme.primary,
+    return Semantics(
+      label: 'HASINA',
+      image: true,
+      child: Image.asset(
+        'assets/logo/hasina-wordmark.png',
+        height: height,
+        color: Theme.of(context).colorScheme.primary,
+        excludeFromSemantics: true,
       ),
     );
   }
