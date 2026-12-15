@@ -39,10 +39,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Genèse'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('Psaumes'), 300);
+    await scrollToTop(tester, find.text('Psaumes'));
     await tester.tap(find.text('Psaumes'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.bySemanticsLabel('Chapitre 23'), 300);
+    await scrollToTop(tester, find.bySemanticsLabel('Chapitre 23'));
     await tester.tap(find.bySemanticsLabel('Chapitre 23'));
     await tester.pumpAndSettle();
 

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -136,18 +138,26 @@ class _TabShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Content scrolls under the translucent bar; lists get its height as
+      // bottom padding through MediaQuery.
+      extendBody: true,
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          for (final tab in _Tab.values)
-            NavigationDestination(
-              icon: HasinaIcon(tab.icon),
-              label: tab.label(context),
-            ),
-        ],
+      bottomNavigationBar: ClipRect(
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: (i) =>
+                shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            destinations: [
+              for (final tab in _Tab.values)
+                NavigationDestination(
+                  icon: HasinaIcon(tab.icon),
+                  label: tab.label(context),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
 import '../core/widgets/hasina_icon.dart';
@@ -11,6 +12,7 @@ class HasinaColors extends ThemeExtension<HasinaColors> {
     required this.accent,
     required this.border,
     required this.success,
+    required this.fill,
   });
 
   final Color background;
@@ -19,6 +21,9 @@ class HasinaColors extends ThemeExtension<HasinaColors> {
   final Color border;
   final Color success;
 
+  /// Grouped controls and the press highlight.
+  final Color fill;
+
   @override
   HasinaColors copyWith({
     Color? background,
@@ -26,12 +31,14 @@ class HasinaColors extends ThemeExtension<HasinaColors> {
     Color? accent,
     Color? border,
     Color? success,
+    Color? fill,
   }) => HasinaColors(
     background: background ?? this.background,
     textSecondary: textSecondary ?? this.textSecondary,
     accent: accent ?? this.accent,
     border: border ?? this.border,
     success: success ?? this.success,
+    fill: fill ?? this.fill,
   );
 
   @override
@@ -43,6 +50,7 @@ class HasinaColors extends ThemeExtension<HasinaColors> {
       accent: Color.lerp(accent, other.accent, t)!,
       border: Color.lerp(border, other.border, t)!,
       success: Color.lerp(success, other.success, t)!,
+      fill: Color.lerp(fill, other.fill, t)!,
     );
   }
 }
@@ -103,6 +111,12 @@ ThemeData buildTheme(Brightness brightness) {
   final _Palette p = brightness == Brightness.light
       ? EncreBleue.light
       : EncreBleue.dark;
+  // Grouped-control fill (segments, search, tonal buttons) and the press
+  // highlight, derived from the palette so no new color value is added.
+  final fill = Color.alphaBlend(
+    p.primary.withValues(alpha: 0.09),
+    p.background,
+  );
   final scheme = ColorScheme(
     brightness: brightness,
     primary: p.primary,
@@ -114,15 +128,29 @@ ThemeData buildTheme(Brightness brightness) {
     surface: p.surface,
     onSurface: p.text,
     onSurfaceVariant: p.textSecondary,
+    surfaceContainerHighest: fill,
     outline: p.border,
     outlineVariant: p.border,
     tertiary: p.accent,
+  );
+  final rounded16 = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(16),
   );
 
   return ThemeData(
     fontFamily: uiFontFamily,
     colorScheme: scheme,
     scaffoldBackgroundColor: p.background,
+    // Feedback lands on press-down as a flat highlight, not a delayed ripple.
+    splashFactory: NoSplash.splashFactory,
+    highlightColor: fill,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        // Slides in from the trailing edge, back along the same path, and
+        // can be dragged back from the leading edge.
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+      },
+    ),
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (context) =>
           const HasinaIcon(HasinaIcons.chevronLeft, size: 28),
@@ -131,6 +159,14 @@ ThemeData buildTheme(Brightness brightness) {
       backgroundColor: p.background,
       foregroundColor: p.text,
       surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        fontFamily: uiFontFamily,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        color: p.text,
+      ),
     ),
     extensions: [
       HasinaColors(
@@ -139,23 +175,163 @@ ThemeData buildTheme(Brightness brightness) {
         accent: p.accent,
         border: p.border,
         success: p.success,
+        fill: fill,
       ),
     ],
     // Accessibility baseline: 18sp body text, 56dp primary buttons.
+    // Tracking tightens as size grows; leading loosens as size shrinks.
     textTheme: const TextTheme(
+      headlineLarge: TextStyle(
+        fontSize: 34,
+        height: 1.1,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.7,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 30,
+        height: 1.15,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.45,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 26,
+        height: 1.2,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+      ),
+      titleLarge: TextStyle(
+        fontSize: 22,
+        height: 1.25,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.2,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 20,
+        height: 1.3,
+        fontWeight: FontWeight.w600,
+      ),
       bodyLarge: TextStyle(fontSize: 20, height: 1.5),
       bodyMedium: TextStyle(fontSize: 18, height: 1.5),
-      titleLarge: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
       labelLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
     ).apply(bodyColor: p.text, displayColor: p.text),
+    cardTheme: CardThemeData(
+      color: p.surface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      clipBehavior: Clip.antiAlias,
+    ),
+    listTileTheme: ListTileThemeData(
+      minTileHeight: 64,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      titleTextStyle: TextStyle(
+        fontFamily: uiFontFamily,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: p.text,
+      ),
+      subtitleTextStyle: TextStyle(
+        fontFamily: uiFontFamily,
+        fontSize: 17,
+        color: p.textSecondary,
+      ),
+      iconColor: p.textSecondary,
+    ),
+    dividerTheme: DividerThemeData(color: p.border, space: 1, thickness: 1),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 56),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: rounded16,
+        textStyle: const TextStyle(
+          fontFamily: uiFontFamily,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     ),
+    // Tonal: a filled shape reads as a button without a hairline border.
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 56),
+        shape: rounded16,
+        side: BorderSide.none,
+        backgroundColor: fill,
+        foregroundColor: p.text,
+        disabledBackgroundColor: fill.withValues(alpha: 0.5),
+        textStyle: const TextStyle(
+          fontFamily: uiFontFamily,
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        side: const WidgetStatePropertyAll(BorderSide.none),
+        shape: WidgetStatePropertyAll(rounded16),
+        textStyle: const WidgetStatePropertyAll(
+          TextStyle(
+            fontFamily: uiFontFamily,
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.primary : fill,
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.onPrimary : p.text,
+        ),
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      shape: const StadiumBorder(),
+      side: BorderSide(color: p.border, width: 1.5),
+      backgroundColor: Colors.transparent,
+      selectedColor: p.primary,
+      checkmarkColor: p.onPrimary,
+      showCheckmark: false,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      labelStyle: TextStyle(
+        fontFamily: uiFontFamily,
+        fontSize: 17,
+        fontWeight: FontWeight.w700,
+        color: p.text,
+      ),
+      // Used for the label of a selected chip.
+      secondaryLabelStyle: TextStyle(
+        fontFamily: uiFontFamily,
+        fontSize: 17,
+        fontWeight: FontWeight.w700,
+        color: p.onPrimary,
+      ),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: fill,
+      hintStyle: TextStyle(color: p.textSecondary),
+      contentPadding: const EdgeInsets.symmetric(vertical: 16),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: p.primary, width: 2),
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStatePropertyAll(p.surface),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? p.primary : p.textSecondary,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: p.surface,
+      // Translucent: the shell blurs the content scrolling underneath.
+      backgroundColor: p.background.withValues(alpha: 0.82),
+      elevation: 0,
+      height: 76,
       indicatorColor: p.primary.withValues(alpha: 0.16),
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       iconTheme: WidgetStateProperty.resolveWith(
@@ -166,8 +342,15 @@ ThemeData buildTheme(Brightness brightness) {
               : p.textSecondary,
         ),
       ),
-      labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.text),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: uiFontFamily,
+          // 13sp keeps "Fandraisana" on one line in a fifth of a phone width.
+          fontSize: 13,
+          letterSpacing: -0.1,
+          fontWeight: FontWeight.w600,
+          color: states.contains(WidgetState.selected) ? p.primary : p.text,
+        ),
       ),
     ),
   );

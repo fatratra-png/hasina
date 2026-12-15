@@ -78,7 +78,9 @@ class ChaptersScreen extends StatelessWidget {
       appBar: AppBar(title: Text(book.name(_lang(context)))),
       body: GridView.extent(
         maxCrossAxisExtent: 88,
-        padding: const EdgeInsets.all(16),
+        // The tab bar is translucent and overlaps the bottom of the grid.
+        padding: const EdgeInsets.all(16)
+            .add(EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
         children: [

@@ -49,9 +49,6 @@ class _HymnsScreenState extends ConsumerState<HymnsScreen> {
                   padding: EdgeInsets.all(14),
                   child: HasinaIcon(HasinaIcons.search),
                 ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
               ),
             ),
           ),
