@@ -27,6 +27,12 @@ void main() {
         contrast(colors.textSecondary, colors.background),
         greaterThanOrEqualTo(7),
       );
+      // Search hints and tonal buttons sit on the grouped fill.
+      expect(
+        contrast(colors.textSecondary, colors.fill),
+        greaterThanOrEqualTo(4.5),
+      );
+      expect(contrast(scheme.onSurface, colors.fill), greaterThanOrEqualTo(7));
       expect(
         contrast(scheme.onPrimary, scheme.primary),
         greaterThanOrEqualTo(4.5),

@@ -27,3 +27,15 @@ Future<SharedPreferences> pumpApp(
 
 Finder inNavBar(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+
+/// Scrolls the visible list until [finder] is built, then brings it to the
+/// top so the translucent tab bar does not cover it.
+Future<void> scrollToTop(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    300,
+    scrollable: find.byType(Scrollable).hitTestable().first,
+  );
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+}
