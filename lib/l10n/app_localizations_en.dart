@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSettings => 'Settings';
 
   @override
-  String get placeholderScreen => 'This screen is coming soon.';
-
-  @override
   String get settingsLanguage => 'Language';
 
   @override
@@ -162,4 +159,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sampleHymnsNotice =>
       'Sample hymns: real hymns are added privately on the phone.';
+
+  @override
+  String get addFavorite => 'Add to favorites';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get addBookmark => 'Bookmark this chapter';
+
+  @override
+  String get removeBookmark => 'Remove bookmark';
+
+  @override
+  String get bookmarkedChapters => 'Bookmarked chapters';
+
+  @override
+  String get favoritesEmpty =>
+      'Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter.';
 }

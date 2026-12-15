@@ -6,7 +6,6 @@
   "navHymns": "Cantiques",
   "navFavorites": "Favoris",
   "navSettings": "Réglages",
-  "placeholderScreen": "Cet écran arrive bientôt.",
   "settingsLanguage": "Langue",
   "followPhone": "Comme le téléphone",
   "settingsAppearance": "Apparence",
@@ -45,5 +44,11 @@
   "hymnLabel": "Cantique {number}",
   "fullScreen": "Plein écran",
   "exitFullScreen": "Quitter le plein écran",
-  "sampleHymnsNotice": "Cantiques d’exemple : les vrais cantiques sont ajoutés en privé sur le téléphone."
+  "sampleHymnsNotice": "Cantiques d’exemple : les vrais cantiques sont ajoutés en privé sur le téléphone.",
+  "addFavorite": "Ajouter aux favoris",
+  "removeFavorite": "Retirer des favoris",
+  "addBookmark": "Marquer ce chapitre",
+  "removeBookmark": "Retirer le marque-page",
+  "bookmarkedChapters": "Chapitres marqués",
+  "favoritesEmpty": "Rien d’enregistré pour l’instant. Touchez le cœur d’un cantique ou le marque-page d’un chapitre de la Bible."
 }

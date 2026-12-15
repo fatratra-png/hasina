@@ -9,10 +9,6 @@
   "navHymns": "Hymns",
   "navFavorites": "Favorites",
   "navSettings": "Settings",
-  "placeholderScreen": "This screen is coming soon.",
-  "@placeholderScreen": {
-    "description": "Shown on tabs that are not built yet (prototype)"
-  },
   "settingsLanguage": "Language",
   "followPhone": "Same as phone",
   "settingsAppearance": "Appearance",
@@ -85,5 +81,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "addBookmark": "Bookmark this chapter",
+  "removeBookmark": "Remove bookmark",
+  "bookmarkedChapters": "Bookmarked chapters",
+  "favoritesEmpty": "Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter."
 }

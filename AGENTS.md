@@ -6,11 +6,12 @@ Instructions for AI coding agents working in this repository. Read them before e
 
 HASINA is an **offline-first Android app built with Flutter and Dart**. It brings together the Bible (Malagasy as the primary language, plus French and English), Malagasy Protestant hymns, English text-to-speech, a daily verse, and personal space (favorites, notes, history). The primary audience includes **elderly users**.
 
-Current phase: **Phase 2, design system and UI prototype — paused on 2026-12-11.** The product specification (`docs/product-spec.md`) is approved.
+Current phase: **Phase 2, design system and UI prototype** (resumed 2026-12-15). The product specification (`docs/product-spec.md`) is approved.
 
 Phase 2 status:
 - Done: fonts and Papicons (#6), Settings with persisted accessibility preferences (#7), Home (#8), Bible books/chapters/parallel reader (#9), Hymn library/reader/full screen (#10).
-- Remaining: English audio player screen, Favorites screen. Then Phase 3 (Bible import: Mg1865 zText module, eBible LSG/WEB, versification mapping).
+- Done on 2026-12-15: Apple-style redesign of every screen (#12–#18), owner's logo (#13), Favorites with saved hymns and bookmarked chapters (user database).
+- Remaining: English audio player screen. Favorites still lacks favorite verses, notes, history and programs. Then Phase 3 (Bible import: Mg1865 zText module, eBible LSG/WEB, versification mapping).
 - Not yet tested on a physical device; screens were checked through widget-test renders.
 
 ## Non-negotiables

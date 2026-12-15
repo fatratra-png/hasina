@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/hasina_icon.dart';
-import '../core/widgets/placeholder_screen.dart';
 import '../features/bible/bible_screens.dart';
+import '../features/favorites/favorites_screen.dart';
 import '../features/bible/books.dart';
 import '../features/home/home_screen.dart';
 import '../features/hymns/hymn_screens.dart';
@@ -28,8 +28,8 @@ GoRouter createRouter() => GoRouter(
                   _Tab.home => const HomeScreen(),
                   _Tab.bible => const BooksScreen(),
                   _Tab.hymns => const HymnsScreen(),
+                  _Tab.favorites => const FavoritesScreen(),
                   _Tab.settings => const SettingsScreen(),
-                  _ => PlaceholderScreen(title: tab.label(context)),
                 },
                 routes: switch (tab) {
                   _Tab.bible => _bibleRoutes,
