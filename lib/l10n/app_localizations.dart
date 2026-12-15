@@ -136,12 +136,6 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get navSettings;
 
-  /// Shown on tabs that are not built yet (prototype)
-  ///
-  /// In en, this message translates to:
-  /// **'This screen is coming soon.'**
-  String get placeholderScreen;
-
   /// No description provided for @settingsLanguage.
   ///
   /// In en, this message translates to:
@@ -375,6 +369,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sample hymns: real hymns are added privately on the phone.'**
   String get sampleHymnsNotice;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @addBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark this chapter'**
+  String get addBookmark;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get removeBookmark;
+
+  /// No description provided for @bookmarkedChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarked chapters'**
+  String get bookmarkedChapters;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter.'**
+  String get favoritesEmpty;
 }
 
 class _AppLocalizationsDelegate

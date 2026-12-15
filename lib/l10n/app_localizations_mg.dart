@@ -28,9 +28,6 @@ class AppLocalizationsMg extends AppLocalizations {
   String get navSettings => 'Fikirana';
 
   @override
-  String get placeholderScreen => 'Ho avy tsy ho ela ity pejy ity.';
-
-  @override
   String get settingsLanguage => 'Fiteny';
 
   @override
@@ -162,4 +159,23 @@ class AppLocalizationsMg extends AppLocalizations {
   @override
   String get sampleHymnsNotice =>
       'Hira santionany: ampidirina manokana ao amin’ny finday ny tena hira.';
+
+  @override
+  String get addFavorite => 'Ampidiro ao amin’ny ankafiziko';
+
+  @override
+  String get removeFavorite => 'Esory amin’ny ankafiziko';
+
+  @override
+  String get addBookmark => 'Marihio ity toko ity';
+
+  @override
+  String get removeBookmark => 'Esory ny marika';
+
+  @override
+  String get bookmarkedChapters => 'Toko voamarika';
+
+  @override
+  String get favoritesEmpty =>
+      'Mbola tsy misy voatahiry. Tsindrio ny fo amin’ny hira iray, na ny marika amin’ny toko iray ao amin’ny Baiboly.';
 }

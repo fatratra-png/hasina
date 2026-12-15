@@ -9,6 +9,8 @@ import '../../core/widgets/floating_bar.dart';
 import '../../core/widgets/grouped_card.dart';
 import '../../core/widgets/hasina_icon.dart';
 import '../../l10n/app_localizations.dart';
+import '../favorites/favorites_repository.dart';
+import '../favorites/favorites_screen.dart';
 import 'hymn_repository.dart';
 
 class HymnsScreen extends ConsumerStatefulWidget {
@@ -232,6 +234,14 @@ class HymnReaderScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text('$name $number'),
         actions: [
+          SaveButton(
+            favorite: HymnFavorite(collectionId, number),
+            icon: HasinaIcons.heart,
+            tint: Theme.of(context).extension<HasinaColors>()!.accent,
+            addLabel: l10n.addFavorite,
+            removeLabel: l10n.removeFavorite,
+          ),
+          const SizedBox(width: 4),
           IconButton(
             tooltip: l10n.fullScreen,
             iconSize: 24,

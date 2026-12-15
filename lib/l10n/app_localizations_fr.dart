@@ -28,9 +28,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navSettings => 'Réglages';
 
   @override
-  String get placeholderScreen => 'Cet écran arrive bientôt.';
-
-  @override
   String get settingsLanguage => 'Langue';
 
   @override
@@ -163,4 +160,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sampleHymnsNotice =>
       'Cantiques d’exemple : les vrais cantiques sont ajoutés en privé sur le téléphone.';
+
+  @override
+  String get addFavorite => 'Ajouter aux favoris';
+
+  @override
+  String get removeFavorite => 'Retirer des favoris';
+
+  @override
+  String get addBookmark => 'Marquer ce chapitre';
+
+  @override
+  String get removeBookmark => 'Retirer le marque-page';
+
+  @override
+  String get bookmarkedChapters => 'Chapitres marqués';
+
+  @override
+  String get favoritesEmpty =>
+      'Rien d’enregistré pour l’instant. Touchez le cœur d’un cantique ou le marque-page d’un chapitre de la Bible.';
 }

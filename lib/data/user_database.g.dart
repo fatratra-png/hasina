@@ -109,7 +109,7 @@ class Bookmark extends DataClass implements Insertable<Bookmark> {
   final int id;
 
   /// Stable content reference that survives content updates, e.g.
-  /// 'bible:mg1865:19:23:1' or 'hymn:ffpm:1'.
+  /// 'bible:19:23' (a chapter) or 'hymn:ffpm:1'; see Favorite.parse.
   final String ref;
   final DateTime createdAt;
   const Bookmark({

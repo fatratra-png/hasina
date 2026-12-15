@@ -1,8 +1,12 @@
+import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hasina/app/app.dart';
 import 'package:hasina/app/preferences.dart';
+import 'package:hasina/data/providers.dart';
+import 'package:hasina/data/user_database.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Pumps the whole app with the given system [locale] and stored prefs.
@@ -17,7 +21,21 @@ Future<SharedPreferences> pumpApp(
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        // In-memory user data; synchronous stream close avoids pending
+        // timers when the test tears the app down.
+        userDatabaseProvider.overrideWith((ref) {
+          final db = UserDatabase(
+            DatabaseConnection(
+              NativeDatabase.memory(),
+              closeStreamsSynchronously: true,
+            ),
+          );
+          ref.onDispose(db.close);
+          return db;
+        }),
+      ],
       child: const HasinaApp(),
     ),
   );

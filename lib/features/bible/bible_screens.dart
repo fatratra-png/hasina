@@ -8,6 +8,8 @@ import '../../core/widgets/floating_bar.dart';
 import '../../core/widgets/grouped_card.dart';
 import '../../core/widgets/hasina_icon.dart';
 import '../../l10n/app_localizations.dart';
+import '../favorites/favorites_repository.dart';
+import '../favorites/favorites_screen.dart';
 import 'bible_repository.dart';
 import 'books.dart';
 
@@ -251,7 +253,19 @@ class ReaderScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text('${book.name(lang)} $chapter')),
+      appBar: AppBar(
+        title: Text('${book.name(lang)} $chapter'),
+        actions: [
+          SaveButton(
+            favorite: ChapterBookmark(book.id, chapter),
+            icon: HasinaIcons.bookmark,
+            tint: Theme.of(context).colorScheme.primary,
+            addLabel: AppLocalizations.of(context).addBookmark,
+            removeLabel: AppLocalizations.of(context).removeBookmark,
+          ),
+          const SizedBox(width: 12),
+        ],
+      ),
       body: Stack(
         children: [
           Column(

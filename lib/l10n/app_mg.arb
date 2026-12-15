@@ -6,7 +6,6 @@
   "navHymns": "Fihirana",
   "navFavorites": "Ankafiziko",
   "navSettings": "Fikirana",
-  "placeholderScreen": "Ho avy tsy ho ela ity pejy ity.",
   "settingsLanguage": "Fiteny",
   "followPhone": "Araka ny finday",
   "settingsAppearance": "Endrika",
@@ -45,5 +44,11 @@
   "hymnLabel": "Hira {number}",
   "fullScreen": "Efijery feno",
   "exitFullScreen": "Hiala amin’ny efijery feno",
-  "sampleHymnsNotice": "Hira santionany: ampidirina manokana ao amin’ny finday ny tena hira."
+  "sampleHymnsNotice": "Hira santionany: ampidirina manokana ao amin’ny finday ny tena hira.",
+  "addFavorite": "Ampidiro ao amin’ny ankafiziko",
+  "removeFavorite": "Esory amin’ny ankafiziko",
+  "addBookmark": "Marihio ity toko ity",
+  "removeBookmark": "Esory ny marika",
+  "bookmarkedChapters": "Toko voamarika",
+  "favoritesEmpty": "Mbola tsy misy voatahiry. Tsindrio ny fo amin’ny hira iray, na ny marika amin’ny toko iray ao amin’ny Baiboly."
 }

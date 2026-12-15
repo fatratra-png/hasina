@@ -49,7 +49,7 @@ A personal spiritual library that works **entirely without internet**.
 | **Accessibility**: reading text from 18 to 32sp, Large Mode, system font scaling, 48dp+ touch targets, AAA contrast, screen reader labels | Done |
 | **Languages**: Malagasy, French and English interface | Done |
 | **Light and dark mode** | Done |
-| **Favorites, history and notes**, stored only on the device, no account | Planned |
+| **Favorites, history and notes**, stored only on the device, no account | Favorite hymns and bookmarked chapters work; verses, notes and history planned |
 | **English audio** through the device's text-to-speech voice | Planned |
 | **Daily verse** with local notifications, no server | Planned |
 
