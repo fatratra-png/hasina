@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/preferences.dart';
 import '../../app/theme.dart';
+import '../../core/widgets/grouped_card.dart';
 import '../../core/widgets/hasina_icon.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -15,74 +16,85 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final prefs = ref.watch(preferencesProvider);
     final notifier = ref.read(preferencesProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navSettings)),
-      body: ListView(
-        padding: EdgeInsets.only(
-          bottom: 32 + MediaQuery.paddingOf(context).bottom,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.navSettings,
+                style: theme.textTheme.headlineLarge,
+              ),
+            ),
+            _Section(l10n.settingsReadingSize),
+            _ReadingSize(
+              size: prefs.readingSize,
+              onChanged: notifier.setReadingSize,
+            ),
+            const SizedBox(height: 10),
+            GroupedCard(
+              children: [
+                SwitchListTile(
+                  minTileHeight: 76,
+                  title: Text(l10n.largeMode),
+                  subtitle: Text(l10n.largeModeHint),
+                  value: prefs.largeMode,
+                  onChanged: notifier.setLargeMode,
+                ),
+              ],
+            ),
+            _Section(l10n.settingsLanguage),
+            GroupedCard(
+              indent: 20,
+              children: [
+                for (final (code, name) in [
+                  (null, l10n.followPhone),
+                  for (final e in _languages.entries) (e.key, e.value),
+                ])
+                  _Choice(
+                    label: name,
+                    selected: prefs.languageCode == code,
+                    onTap: () => notifier.setLanguage(code),
+                  ),
+              ],
+            ),
+            _Section(l10n.settingsAppearance),
+            GroupedCard(
+              indent: 20,
+              children: [
+                for (final (mode, name) in [
+                  (ThemeMode.system, l10n.followPhone),
+                  (ThemeMode.light, l10n.themeLight),
+                  (ThemeMode.dark, l10n.themeDark),
+                ])
+                  _Choice(
+                    label: name,
+                    selected: prefs.themeMode == mode,
+                    onTap: () => notifier.setThemeMode(mode),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            GroupedCard(
+              children: [
+                ListTile(
+                  title: Text(l10n.settingsLicenses),
+                  trailing: const HasinaIcon(HasinaIcons.chevronRight),
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: l10n.appTitle,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
-        children: [
-          _Section(l10n.settingsReadingSize),
-          _ReadingSize(
-            size: prefs.readingSize,
-            onChanged: notifier.setReadingSize,
-          ),
-          SwitchListTile(
-            title: Text(l10n.largeMode),
-            subtitle: Text(l10n.largeModeHint),
-            value: prefs.largeMode,
-            onChanged: notifier.setLargeMode,
-          ),
-          _Section(l10n.settingsLanguage),
-          RadioGroup<String?>(
-            groupValue: prefs.languageCode,
-            onChanged: notifier.setLanguage,
-            child: Column(
-              children: [
-                RadioListTile<String?>(
-                  value: null,
-                  title: Text(l10n.followPhone),
-                ),
-                for (final MapEntry(key: code, value: name)
-                    in _languages.entries)
-                  RadioListTile<String?>(value: code, title: Text(name)),
-              ],
-            ),
-          ),
-          _Section(l10n.settingsAppearance),
-          RadioGroup<ThemeMode>(
-            groupValue: prefs.themeMode,
-            onChanged: (mode) => notifier.setThemeMode(mode!),
-            child: Column(
-              children: [
-                RadioListTile(
-                  value: ThemeMode.system,
-                  title: Text(l10n.followPhone),
-                ),
-                RadioListTile(
-                  value: ThemeMode.light,
-                  title: Text(l10n.themeLight),
-                ),
-                RadioListTile(
-                  value: ThemeMode.dark,
-                  title: Text(l10n.themeDark),
-                ),
-              ],
-            ),
-          ),
-          const Divider(height: 32),
-          ListTile(
-            title: Text(l10n.settingsLicenses),
-            trailing: const HasinaIcon(HasinaIcons.chevronRight),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: l10n.appTitle,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -95,11 +107,60 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 28, 16, 8),
+      padding: const EdgeInsets.fromLTRB(4, 24, 4, 8),
       child: Semantics(
         header: true,
-        child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+        child: Text(
+          title,
+          style: theme.textTheme.labelLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            color: theme.extension<HasinaColors>()!.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One option of a single-choice list: a checkmark marks the selected row
+/// (read as a radio button by screen readers).
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      checked: selected,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 60),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            child: Row(
+              children: [
+                Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
+                if (selected)
+                  HasinaIcon(
+                    HasinaIcons.check,
+                    color: theme.colorScheme.primary,
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -119,67 +180,25 @@ class _ReadingSize extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<HasinaColors>()!;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+    return Container(
+      decoration: cardDecoration(theme),
+      padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 56),
-                  ),
-                  onPressed: size > minReadingSize
-                      ? () => onChanged(size - _step)
-                      : null,
-                  child: Text('A−', semanticsLabel: l10n.textSmaller),
-                ),
-              ),
-              SizedBox(
-                width: 72,
-                child: Text(
-                  size.round().toString(),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-              Expanded(
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 56),
-                  ),
-                  onPressed: size < maxReadingSize
-                      ? () => onChanged(size + _step)
-                      : null,
-                  child: Text(
-                    'A+',
-                    semanticsLabel: l10n.textLarger,
-                    style: const TextStyle(fontSize: 22),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface,
-              border: Border.all(color: colors.border),
-              borderRadius: BorderRadius.circular(16),
-            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   l10n.readingPreviewRef,
                   style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
                     color: colors.accent,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Text(
                   l10n.readingPreview,
                   style: TextStyle(
@@ -190,6 +209,42 @@ class _ReadingSize extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: size > minReadingSize
+                      ? () => onChanged(size - _step)
+                      : null,
+                  child: Text('A−', semanticsLabel: l10n.textSmaller),
+                ),
+              ),
+              SizedBox(
+                width: 64,
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    size.round().toString(),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: size < maxReadingSize
+                      ? () => onChanged(size + _step)
+                      : null,
+                  child: Text(
+                    'A+',
+                    semanticsLabel: l10n.textLarger,
+                    style: const TextStyle(fontSize: 24),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

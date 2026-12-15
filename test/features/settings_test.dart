@@ -50,6 +50,24 @@ void main() {
     expect(prefs.getString('languageCode'), 'en');
   });
 
+  testWidgets('appearance choice is stored and announced as checked', (
+    tester,
+  ) async {
+    final prefs = await pumpApp(tester);
+    await openSettings(tester, 'Réglages');
+
+    final dark = find.text('Sombre');
+    await scrollToTop(tester, dark);
+    await tester.tap(dark);
+    await tester.pumpAndSettle();
+
+    expect(prefs.getString('themeMode'), 'dark');
+    expect(
+      tester.getSemantics(find.text('Sombre')),
+      isSemantics(isChecked: true, isInMutuallyExclusiveGroup: true),
+    );
+  });
+
   testWidgets('stored preferences apply at startup', (tester) async {
     await pumpApp(
       tester,

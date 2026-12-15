@@ -113,9 +113,12 @@ ThemeData buildTheme(Brightness brightness) {
       : EncreBleue.dark;
   // Grouped-control fill (segments, search, tonal buttons) and the press
   // highlight, derived from the palette so no new color value is added.
+  // In dark mode cards are lighter than the page, so the fill starts from
+  // the card color to stay visible on both.
+  final light = brightness == Brightness.light;
   final fill = Color.alphaBlend(
-    p.primary.withValues(alpha: 0.09),
-    p.background,
+    p.primary.withValues(alpha: light ? 0.09 : 0.16),
+    light ? p.background : p.surface,
   );
   final scheme = ColorScheme(
     brightness: brightness,
