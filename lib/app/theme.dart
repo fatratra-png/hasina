@@ -292,18 +292,15 @@ ThemeData buildTheme(Brightness brightness) {
       checkmarkColor: p.onPrimary,
       showCheckmark: false,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      // Material 3 chips ignore secondaryLabelStyle: the selected label
+      // color has to come from a state-aware color here.
       labelStyle: TextStyle(
         fontFamily: uiFontFamily,
         fontSize: 17,
         fontWeight: FontWeight.w700,
-        color: p.text,
-      ),
-      // Used for the label of a selected chip.
-      secondaryLabelStyle: TextStyle(
-        fontFamily: uiFontFamily,
-        fontSize: 17,
-        fontWeight: FontWeight.w700,
-        color: p.onPrimary,
+        color: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.onPrimary : p.text,
+        ),
       ),
     ),
     inputDecorationTheme: InputDecorationThemeData(

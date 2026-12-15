@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/preferences.dart';
 import '../../app/theme.dart';
+import '../../core/widgets/grouped_card.dart';
 import '../../core/widgets/hasina_icon.dart';
 import '../../core/widgets/wordmark.dart';
 import '../../l10n/app_localizations.dart';
@@ -45,7 +46,8 @@ class HomeScreen extends ConsumerWidget {
             ],
             _VerseCard(fontSize: readingSize),
             const SizedBox(height: 24),
-            _Group(
+            GroupedCard(
+              indent: 80,
               children: [
                 _Shortcut(
                   icon: HasinaIcons.book,
@@ -69,31 +71,6 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 }
-
-/// Shadows only in light mode: in dark mode the palette's light tones would
-/// glow instead of lift.
-bool _lifted(ThemeData theme) => theme.brightness == Brightness.light;
-
-/// White surface with the soft shadow of the redesign; the shadow comes
-/// from the text color so no color value is added.
-BoxDecoration _cardDecoration(ThemeData theme) => BoxDecoration(
-  color: theme.colorScheme.surface,
-  borderRadius: BorderRadius.circular(22),
-  boxShadow: [
-    if (_lifted(theme)) ...[
-      BoxShadow(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.06),
-        blurRadius: 2,
-        offset: const Offset(0, 1),
-      ),
-      BoxShadow(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
-        blurRadius: 16,
-        offset: const Offset(0, 6),
-      ),
-    ],
-  ],
-);
 
 /// Prototype: always resumes Psalm 23, the only sample chapter.
 // shortcut: no reading history yet, read the last position from the user
@@ -120,7 +97,7 @@ class _ContinueCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
-          if (_lifted(theme))
+          if (isLifted(theme))
             BoxShadow(
               color: scheme.primary.withValues(alpha: 0.22),
               blurRadius: 24,
@@ -208,7 +185,7 @@ class _VerseCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(22),
-      decoration: _cardDecoration(theme),
+      decoration: cardDecoration(theme),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -245,33 +222,6 @@ class _VerseCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// iOS-style grouped list: rows on one card, inset hairlines between them.
-class _Group extends StatelessWidget {
-  const _Group({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      decoration: _cardDecoration(theme),
-      clipBehavior: Clip.antiAlias,
-      child: Material(
-        type: MaterialType.transparency,
-        child: Column(
-          children: [
-            for (final (i, child) in children.indexed) ...[
-              if (i > 0) const Divider(indent: 80, height: 1),
-              child,
-            ],
-          ],
-        ),
       ),
     );
   }

@@ -10,6 +10,16 @@ double contrast(Color a, Color b) {
 
 void main() {
   for (final brightness in Brightness.values) {
+    test('selected chip label is readable (${brightness.name})', () {
+      final theme = buildTheme(brightness);
+      final label = theme.chipTheme.labelStyle!.color! as WidgetStateColor;
+      final selected = label.resolve({WidgetState.selected});
+      expect(
+        contrast(selected, theme.chipTheme.selectedColor!),
+        greaterThanOrEqualTo(7),
+      );
+    });
+
     test('Encre bleue ${brightness.name} meets the contrast targets', () {
       final theme = buildTheme(brightness);
       final colors = theme.extension<HasinaColors>()!;
