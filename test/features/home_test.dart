@@ -10,15 +10,32 @@ void main() {
     await pumpApp(tester);
 
     expect(find.bySemanticsLabel('HASINA'), findsOneWidget);
-    expect(find.textContaining('(Exemple)'), findsOneWidget);
+    expect(find.text('Psaume 23:1 · Exemple'), findsOneWidget);
     expect(find.text('Continuer la lecture'), findsOneWidget);
 
-    await tester.tap(find.text('FFPM · Fanampiny · Antema'));
+    final hymns = find.text('FFPM · Fanampiny · Antema');
+    await scrollToTop(tester, hymns);
+    await tester.tap(hymns);
     await tester.pumpAndSettle();
     expect(
       find.descendant(
         of: find.byType(AppBar),
         matching: find.text('Cantiques'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('continue reading opens Psalm 23 in the reader', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.text('Louis Segond 1910'), findsOneWidget);
+    await tester.tap(find.text('Continuer la lecture'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('Psaumes 23'),
       ),
       findsOneWidget,
     );
