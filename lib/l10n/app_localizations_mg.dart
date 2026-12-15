@@ -149,6 +149,11 @@ class AppLocalizationsMg extends AppLocalizations {
   String get nextHymn => 'Hira manaraka';
 
   @override
+  String hymnLabel(int number) {
+    return 'Hira $number';
+  }
+
+  @override
   String get fullScreen => 'Efijery feno';
 
   @override

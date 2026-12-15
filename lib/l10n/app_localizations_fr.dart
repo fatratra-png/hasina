@@ -150,6 +150,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nextHymn => 'Cantique suivant';
 
   @override
+  String hymnLabel(int number) {
+    return 'Cantique $number';
+  }
+
+  @override
   String get fullScreen => 'Plein écran';
 
   @override
