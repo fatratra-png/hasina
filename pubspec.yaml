@@ -62,6 +62,7 @@ flutter:
 
   assets:
     - assets/icons/
+    - assets/logo/
     - assets/fonts/OFL-AtkinsonHyperlegibleNext.txt
     - assets/fonts/OFL-Literata.txt
 
