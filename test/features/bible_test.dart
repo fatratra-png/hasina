@@ -62,6 +62,25 @@ void main() {
     expect(find.text('Ouvrir le Psaume 23'), findsOneWidget);
   });
 
+  testWidgets('reader bar changes the text size and fits a narrow phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final prefs = await pumpApp(tester);
+    await go(tester, '/bible/19/23');
+
+    await tester.tap(find.bySemanticsLabel('Agrandir le texte'));
+    await tester.pumpAndSettle();
+    expect(prefs.getDouble('readingSize'), 22);
+    await tester.tap(find.bySemanticsLabel('Réduire le texte'));
+    await tester.pumpAndSettle();
+    expect(prefs.getDouble('readingSize'), 20);
+  });
+
   testWidgets('invalid references fall back to the book list', (tester) async {
     await pumpApp(tester);
     await go(tester, '/bible/99');
