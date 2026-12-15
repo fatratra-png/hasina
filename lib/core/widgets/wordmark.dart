@@ -16,6 +16,7 @@ class Wordmark extends StatelessWidget {
       child: Image.asset(
         'assets/logo/hasina-wordmark.png',
         height: height,
+        alignment: AlignmentDirectional.centerStart,
         color: Theme.of(context).colorScheme.primary,
         excludeFromSemantics: true,
       ),
