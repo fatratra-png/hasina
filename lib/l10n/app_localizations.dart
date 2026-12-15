@@ -352,6 +352,12 @@ abstract class AppLocalizations {
   /// **'Next hymn'**
   String get nextHymn;
 
+  /// No description provided for @hymnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hymn {number}'**
+  String hymnLabel(int number);
+
   /// No description provided for @fullScreen.
   ///
   /// In en, this message translates to:

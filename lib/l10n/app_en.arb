@@ -68,6 +68,14 @@
   "verseLabel": "Verse {number}",
   "previousHymn": "Previous hymn",
   "nextHymn": "Next hymn",
+  "hymnLabel": "Hymn {number}",
+  "@hymnLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "fullScreen": "Full screen",
   "exitFullScreen": "Exit full screen",
   "sampleHymnsNotice": "Sample hymns: real hymns are added privately on the phone.",

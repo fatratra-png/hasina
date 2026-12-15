@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/preferences.dart';
 import '../../app/theme.dart';
+import '../../core/widgets/floating_bar.dart';
+import '../../core/widgets/grouped_card.dart';
 import '../../core/widgets/hasina_icon.dart';
 import '../../l10n/app_localizations.dart';
 import 'hymn_repository.dart';
@@ -24,114 +26,184 @@ class _HymnsScreenState extends ConsumerState<HymnsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final repo = ref.watch(hymnRepositoryProvider);
-    final colors = Theme.of(context).extension<HasinaColors>()!;
+    final theme = Theme.of(context);
+    final colors = theme.extension<HasinaColors>()!;
+    final names = {for (final c in repo.collections) c.id: c.name};
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navHymns)),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Text(
-              l10n.sampleHymnsNotice,
-              style: TextStyle(color: colors.textSecondary, fontSize: 16),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
-              onChanged: (q) => setState(() => _query = q),
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l10n.hymnSearchHint,
-                prefixIcon: const Padding(
-                  padding: EdgeInsets.all(14),
-                  child: HasinaIcon(HasinaIcons.search),
+      body: SafeArea(
+        child: FutureBuilder(
+          future: repo.search(collectionId: _collection, query: _query),
+          builder: (context, snapshot) {
+            final hymns = snapshot.data;
+            return CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+                  sliver: SliverList.list(
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.navHymns,
+                          style: theme.textTheme.headlineLarge,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      TextField(
+                        onChanged: (q) => setState(() => _query = q),
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          hintText: l10n.hymnSearchHint,
+                          prefixIcon: const Padding(
+                            padding: EdgeInsets.all(14),
+                            child: HasinaIcon(HasinaIcons.search),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      // Wrap, not a horizontal scroller: every collection
+                      // stays visible.
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final (id, label) in [
+                            (null, l10n.allCollections),
+                            for (final c in repo.collections) (c.id, c.name),
+                          ])
+                            ChoiceChip(
+                              label: Text(label),
+                              selected: _collection == id,
+                              onSelected: (_) =>
+                                  setState(() => _collection = id),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        l10n.sampleHymnsNotice,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            // Wrap, not a horizontal scroller: every collection stays visible.
-            child: Wrap(
-              runSpacing: 8,
-              children: [
-                for (final (id, label) in [
-                  (null, l10n.allCollections),
-                  for (final c in repo.collections) (c.id, c.name),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: _collection == id,
-                      onSelected: (_) => setState(() => _collection = id),
+                if (hymns != null && hymns.isEmpty)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        l10n.noHymnFound,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                if (hymns != null && hymns.isNotEmpty)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                    // Lazy rows on one card: the full collections run to
+                    // hundreds of hymns.
+                    sliver: DecoratedSliver(
+                      decoration: cardDecoration(theme),
+                      sliver: SliverList.separated(
+                        itemCount: hymns.length,
+                        separatorBuilder: (_, _) =>
+                            const Divider(indent: 82, height: 1),
+                        itemBuilder: (context, i) => _HymnTile(
+                          hymn: hymns[i],
+                          collectionName: names[hymns[i].collectionId]!,
+                          first: i == 0,
+                          last: i == hymns.length - 1,
+                        ),
+                      ),
                     ),
                   ),
               ],
-            ),
-          ),
-          Expanded(
-            child: FutureBuilder(
-              future: repo.search(collectionId: _collection, query: _query),
-              builder: (context, snapshot) {
-                final hymns = snapshot.data;
-                if (hymns == null) return const SizedBox.shrink();
-                if (hymns.isEmpty) {
-                  return Center(child: Text(l10n.noHymnFound));
-                }
-                final names = {for (final c in repo.collections) c.id: c.name};
-                return ListView.builder(
-                  itemCount: hymns.length,
-                  itemBuilder: (context, i) => _HymnTile(
-                    hymn: hymns[i],
-                    collectionName: names[hymns[i].collectionId]!,
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
     );
   }
 }
 
 class _HymnTile extends StatelessWidget {
-  const _HymnTile({required this.hymn, required this.collectionName});
+  const _HymnTile({
+    required this.hymn,
+    required this.collectionName,
+    required this.first,
+    required this.last,
+  });
 
   final Hymn hymn;
   final String collectionName;
+  final bool first;
+  final bool last;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ListTile(
-      minTileHeight: 72,
-      leading: Container(
-        width: 56,
-        height: 52,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.primary.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            '${hymn.number}',
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: theme.colorScheme.primary,
+    final colors = theme.extension<HasinaColors>()!;
+    const corner = Radius.circular(22);
+
+    // Own ink layer (the card is a decoration, not a Material), clipped to
+    // the card's corners on the first and last rows.
+    return Material(
+      type: MaterialType.transparency,
+      borderRadius: BorderRadius.vertical(
+        top: first ? corner : Radius.zero,
+        bottom: last ? corner : Radius.zero,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.go('/hymns/${hymn.collectionId}/${hymn.number}'),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 72),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${hymn.number}',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(hymn.title, style: theme.textTheme.titleMedium),
+                      Text(
+                        collectionName,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
       ),
-      title: Text(hymn.title),
-      subtitle: Text(collectionName),
-      onTap: () => context.go('/hymns/${hymn.collectionId}/${hymn.number}'),
     );
   }
 }
@@ -154,24 +226,40 @@ class HymnReaderScreen extends ConsumerWidget {
         repo.collections.where((c) => c.id == collectionId).firstOrNull?.name ??
         collectionId;
 
+    final primary = Theme.of(context).colorScheme.primary;
+
     return Scaffold(
       appBar: AppBar(
         title: Text('$name $number'),
         actions: [
           IconButton(
             tooltip: l10n.fullScreen,
-            iconSize: 28,
+            iconSize: 24,
+            style: IconButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              backgroundColor: primary.withValues(alpha: 0.12),
+              foregroundColor: primary,
+            ),
             onPressed: () => context.push('/hymn-full/$collectionId/$number'),
             icon: const HasinaIcon(HasinaIcons.expand),
           ),
+          const SizedBox(width: 12),
         ],
       ),
-      body: Column(
+      body: Stack(
         children: [
-          Expanded(
-            child: _HymnText(collectionId: collectionId, number: number),
+          _HymnText(
+            collectionId: collectionId,
+            number: number,
+            bottomPadding:
+                MediaQuery.paddingOf(context).bottom + floatingBarClearance,
           ),
-          _HymnNav(collectionId: collectionId, number: number),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: MediaQuery.paddingOf(context).bottom + 12,
+            child: _HymnNav(collectionId: collectionId, number: number),
+          ),
         ],
       ),
     );
@@ -241,11 +329,13 @@ class _HymnText extends ConsumerWidget {
     required this.collectionId,
     required this.number,
     this.extraTopPadding = 0,
+    this.bottomPadding = 32,
   });
 
   final String collectionId;
   final int number;
   final double extraTopPadding;
+  final double bottomPadding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -272,41 +362,43 @@ class _HymnText extends ConsumerWidget {
         if (hymn == null) return Center(child: Text(l10n.noHymnFound));
 
         return ListView(
-          padding: EdgeInsets.fromLTRB(16, 8 + extraTopPadding, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+            28,
+            12 + extraTopPadding,
+            28,
+            bottomPadding,
+          ),
           children: [
             Semantics(
               header: true,
-              child: Text(
-                hymn.title,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              child: Text(hymn.title, style: theme.textTheme.headlineMedium),
             ),
             for (final part in hymn.parts)
               Padding(
-                padding: const EdgeInsets.only(top: 24),
+                padding: const EdgeInsets.only(top: 22),
                 child: part.kind == HymnPartKind.verse
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(l10n.verseLabel(part.number!), style: label),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 6),
                           Text(part.lines.join('\n'), style: lines),
                         ],
                       )
                     : Container(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 0, 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 16,
+                        ),
                         decoration: BoxDecoration(
-                          border: Border(
-                            left: BorderSide(color: colors.accent, width: 4),
-                          ),
+                          color: colors.accent.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(18),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(l10n.chorus, style: label),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 6),
                             Text(
                               part.lines.join('\n'),
                               style: lines.copyWith(
@@ -324,6 +416,8 @@ class _HymnText extends ConsumerWidget {
   }
 }
 
+/// Floating bar: previous hymn, current number, next hymn (filled, the
+/// usual way forward while singing).
 class _HymnNav extends ConsumerWidget {
   const _HymnNav({required this.collectionId, required this.number});
 
@@ -334,57 +428,80 @@ class _HymnNav extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final repo = ref.watch(hymnRepositoryProvider);
+    final theme = Theme.of(context);
+    final colors = theme.extension<HasinaColors>()!;
+    final textStyle = theme.textTheme.labelLarge?.copyWith(
+      fontWeight: FontWeight.w700,
+    );
 
-    Widget button(int target, String label, HasinaIcons icon, bool trailing) {
-      return Expanded(
+    Widget button(int target, String label, bool next) {
+      return Flexible(
         child: FutureBuilder(
           future: repo.hymn(collectionId, target),
           builder: (context, snapshot) {
             final enabled = snapshot.data != null;
-            return OutlinedButton(
-              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 56)),
-              onPressed: enabled
-                  ? () => context.go('/hymns/$collectionId/$target')
-                  : null,
-              child: Semantics(
-                label: label,
-                excludeSemantics: true,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (!trailing) HasinaIcon(icon),
-                    if (enabled) ...[
-                      const SizedBox(width: 8),
-                      Text('$target'),
-                      const SizedBox(width: 8),
-                    ],
-                    if (trailing) HasinaIcon(icon),
-                  ],
-                ),
+            final onPressed = enabled
+                ? () => context.go('/hymns/$collectionId/$target')
+                : null;
+            // scaleDown: fits a narrow phone with large system fonts.
+            final content = FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!next) const HasinaIcon(HasinaIcons.chevronLeft),
+                  if (enabled) Text('$target'),
+                  if (next) const HasinaIcon(HasinaIcons.chevronRight),
+                ],
               ),
+            );
+            const padding = EdgeInsets.symmetric(horizontal: 16);
+            return Semantics(
+              button: true,
+              label: label,
+              excludeSemantics: true,
+              child: next
+                  ? FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(56, 56),
+                        padding: padding,
+                        shape: const StadiumBorder(),
+                        textStyle: textStyle,
+                      ),
+                      onPressed: onPressed,
+                      child: content,
+                    )
+                  : TextButton(
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(56, 56),
+                        padding: padding,
+                        shape: const StadiumBorder(),
+                        foregroundColor: theme.colorScheme.onSurface,
+                        textStyle: textStyle,
+                      ),
+                      onPressed: onPressed,
+                      child: content,
+                    ),
             );
           },
         ),
       );
     }
 
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-        child: Row(
-          children: [
-            button(
-              number - 1,
-              l10n.previousHymn,
-              HasinaIcons.chevronLeft,
-              false,
+    return FloatingBar(
+      children: [
+        button(number - 1, l10n.previousHymn, false),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              l10n.hymnLabel(number),
+              style: textStyle?.copyWith(color: colors.textSecondary),
             ),
-            const SizedBox(width: 12),
-            button(number + 1, l10n.nextHymn, HasinaIcons.chevronRight, true),
-          ],
+          ),
         ),
-      ),
+        button(number + 1, l10n.nextHymn, true),
+      ],
     );
   }
 }

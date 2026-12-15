@@ -42,6 +42,7 @@
   "verseLabel": "Couplet {number}",
   "previousHymn": "Cantique précédent",
   "nextHymn": "Cantique suivant",
+  "hymnLabel": "Cantique {number}",
   "fullScreen": "Plein écran",
   "exitFullScreen": "Quitter le plein écran",
   "sampleHymnsNotice": "Cantiques d’exemple : les vrais cantiques sont ajoutés en privé sur le téléphone."

@@ -42,6 +42,7 @@
   "verseLabel": "Andininy {number}",
   "previousHymn": "Hira teo aloha",
   "nextHymn": "Hira manaraka",
+  "hymnLabel": "Hira {number}",
   "fullScreen": "Efijery feno",
   "exitFullScreen": "Hiala amin’ny efijery feno",
   "sampleHymnsNotice": "Hira santionany: ampidirina manokana ao amin’ny finday ny tena hira."

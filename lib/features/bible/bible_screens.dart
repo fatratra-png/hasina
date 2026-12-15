@@ -1,11 +1,10 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/preferences.dart';
 import '../../app/theme.dart';
+import '../../core/widgets/floating_bar.dart';
 import '../../core/widgets/grouped_card.dart';
 import '../../core/widgets/hasina_icon.dart';
 import '../../l10n/app_localizations.dart';
@@ -364,7 +363,7 @@ class _ChapterText extends ConsumerWidget {
             24,
             12,
             24,
-            MediaQuery.paddingOf(context).bottom + 100,
+            MediaQuery.paddingOf(context).bottom + floatingBarClearance,
           ),
           itemCount: verseCount,
           separatorBuilder: (_, _) => const SizedBox(height: 18),
@@ -468,69 +467,40 @@ class _ReaderBar extends ConsumerWidget {
       );
     }
 
-    final radius = BorderRadius.circular(34);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: [
-          if (isLifted(theme))
-            BoxShadow(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.14),
-              blurRadius: 32,
-              offset: const Offset(0, 12),
-            ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: radius,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surface.withValues(alpha: 0.82),
-              borderRadius: radius,
-              border: Border.all(color: colors.border),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                chapterTool(chapter - 1, l10n.previousChapter, false),
-                tool(
-                  label: l10n.textSmaller,
-                  onPressed: size > minReadingSize
-                      ? () => prefs.setReadingSize(size - step)
-                      : null,
-                  child: const Text('A−'),
+    return FloatingBar(
+      children: [
+        chapterTool(chapter - 1, l10n.previousChapter, false),
+        tool(
+          label: l10n.textSmaller,
+          onPressed: size > minReadingSize
+              ? () => prefs.setReadingSize(size - step)
+              : null,
+          child: const Text('A−'),
+        ),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                '${size.round()}',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colors.textSecondary,
                 ),
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        '${size.round()}',
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                tool(
-                  label: l10n.textLarger,
-                  onPressed: size < maxReadingSize
-                      ? () => prefs.setReadingSize(size + step)
-                      : null,
-                  child: const Text('A+', style: TextStyle(fontSize: 22)),
-                ),
-                chapterTool(chapter + 1, l10n.nextChapter, true),
-              ],
+              ),
             ),
           ),
         ),
-      ),
+        tool(
+          label: l10n.textLarger,
+          onPressed: size < maxReadingSize
+              ? () => prefs.setReadingSize(size + step)
+              : null,
+          child: const Text('A+', style: TextStyle(fontSize: 22)),
+        ),
+        chapterTool(chapter + 1, l10n.nextChapter, true),
+      ],
     );
   }
 }

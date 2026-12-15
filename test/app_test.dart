@@ -43,13 +43,9 @@ void main() {
 
     await tester.tap(inNavBar('Cantiques'));
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('Cantiques'),
-      ),
-      findsOneWidget,
-    );
+    // Large title on the Hymns screen plus the tab label.
+    expect(find.text('Cantiques'), findsNWidgets(2));
+    expect(find.byType(TextField), findsOneWidget);
   });
 
   testWidgets('runs in Malagasy with French Material fallback', (tester) async {

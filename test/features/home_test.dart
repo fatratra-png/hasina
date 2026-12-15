@@ -17,13 +17,9 @@ void main() {
     await scrollToTop(tester, hymns);
     await tester.tap(hymns);
     await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byType(AppBar),
-        matching: find.text('Cantiques'),
-      ),
-      findsOneWidget,
-    );
+    // Large title on the Hymns screen plus the tab label.
+    expect(find.text('Cantiques'), findsNWidgets(2));
+    expect(find.byType(TextField), findsOneWidget);
   });
 
   testWidgets('continue reading opens Psalm 23 in the reader', (tester) async {
