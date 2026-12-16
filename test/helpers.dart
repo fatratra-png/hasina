@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hasina/app/app.dart';
 import 'package:hasina/app/preferences.dart';
@@ -14,6 +15,7 @@ Future<SharedPreferences> pumpApp(
   WidgetTester tester, {
   Locale locale = const Locale('fr'),
   Map<String, Object> stored = const {},
+  List<Override> overrides = const [],
 }) async {
   tester.platformDispatcher.localesTestValue = [locale];
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -35,6 +37,7 @@ Future<SharedPreferences> pumpApp(
           ref.onDispose(db.close);
           return db;
         }),
+        ...overrides,
       ],
       child: const HasinaApp(),
     ),

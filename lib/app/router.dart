@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/hasina_icon.dart';
+import '../features/audio/audio_screen.dart';
 import '../features/bible/bible_screens.dart';
 import '../features/favorites/favorites_screen.dart';
 import '../features/bible/books.dart';
@@ -98,6 +99,15 @@ final _bibleRoutes = [
           final book = _book(state)!;
           return ReaderScreen(book: book, chapter: _chapter(state, book)!);
         },
+        routes: [
+          GoRoute(
+            path: 'audio',
+            builder: (context, state) {
+              final book = _book(state)!;
+              return AudioScreen(book: book, chapter: _chapter(state, book)!);
+            },
+          ),
+        ],
       ),
     ],
   ),

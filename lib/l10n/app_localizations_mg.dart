@@ -178,4 +178,35 @@ class AppLocalizationsMg extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'Mbola tsy misy voatahiry. Tsindrio ny fo amin’ny hira iray, na ny marika amin’ny toko iray ao amin’ny Baiboly.';
+
+  @override
+  String get listenEnglish => 'Henoy amin’ny teny anglisy';
+
+  @override
+  String get noEnglishVoice =>
+      'Mbola tsy misy feo anglisy ao amin’ity finday ity, ka tsy azo vakiana mafy ny toko.';
+
+  @override
+  String get installVoiceHint =>
+      'Sokafy ny fikirana momba ny feo ary alaivo ny feo anglisy. Mila Internet indray mandeha monja izany; aorian’izay dia mandeha na tsy misy Internet aza ny feo.';
+
+  @override
+  String get openSpeechSettings => 'Sokafy ny fikirana momba ny feo';
+
+  @override
+  String get play => 'Alefa';
+
+  @override
+  String get pause => 'Ajanony';
+
+  @override
+  String get previousVerse => 'Andininy teo aloha';
+
+  @override
+  String get nextVerse => 'Andininy manaraka';
+
+  @override
+  String verseProgress(int number, int total) {
+    return 'Andininy $number amin’ny $total';
+  }
 }

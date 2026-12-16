@@ -50,5 +50,14 @@
   "addBookmark": "Marquer ce chapitre",
   "removeBookmark": "Retirer le marque-page",
   "bookmarkedChapters": "Chapitres marqués",
-  "favoritesEmpty": "Rien d’enregistré pour l’instant. Touchez le cœur d’un cantique ou le marque-page d’un chapitre de la Bible."
+  "favoritesEmpty": "Rien d’enregistré pour l’instant. Touchez le cœur d’un cantique ou le marque-page d’un chapitre de la Bible.",
+  "listenEnglish": "Écouter en anglais",
+  "noEnglishVoice": "Aucune voix anglaise n’est encore installée sur ce téléphone : le chapitre ne peut pas être lu à voix haute.",
+  "installVoiceHint": "Ouvrez les réglages de synthèse vocale et téléchargez une voix anglaise. Il faut Internet une seule fois ; ensuite, l’audio fonctionne hors ligne.",
+  "openSpeechSettings": "Ouvrir les réglages vocaux",
+  "play": "Lecture",
+  "pause": "Pause",
+  "previousVerse": "Verset précédent",
+  "nextVerse": "Verset suivant",
+  "verseProgress": "Verset {number} sur {total}"
 }

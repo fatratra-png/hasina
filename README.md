@@ -50,7 +50,7 @@ A personal spiritual library that works **entirely without internet**.
 | **Languages**: Malagasy, French and English interface | Done |
 | **Light and dark mode** | Done |
 | **Favorites, history and notes**, stored only on the device, no account | Favorite hymns and bookmarked chapters work; verses, notes and history planned |
-| **English audio** through the device's text-to-speech voice | Planned |
+| **English audio** through the device's text-to-speech voice | Prototype: reads the sample chapter verse by verse; needs an English voice on the phone |
 | **Daily verse** with local notifications, no server | Planned |
 
 ## Stack
