@@ -179,4 +179,35 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'Rien d’enregistré pour l’instant. Touchez le cœur d’un cantique ou le marque-page d’un chapitre de la Bible.';
+
+  @override
+  String get listenEnglish => 'Écouter en anglais';
+
+  @override
+  String get noEnglishVoice =>
+      'Aucune voix anglaise n’est encore installée sur ce téléphone : le chapitre ne peut pas être lu à voix haute.';
+
+  @override
+  String get installVoiceHint =>
+      'Ouvrez les réglages de synthèse vocale et téléchargez une voix anglaise. Il faut Internet une seule fois ; ensuite, l’audio fonctionne hors ligne.';
+
+  @override
+  String get openSpeechSettings => 'Ouvrir les réglages vocaux';
+
+  @override
+  String get play => 'Lecture';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get previousVerse => 'Verset précédent';
+
+  @override
+  String get nextVerse => 'Verset suivant';
+
+  @override
+  String verseProgress(int number, int total) {
+    return 'Verset $number sur $total';
+  }
 }

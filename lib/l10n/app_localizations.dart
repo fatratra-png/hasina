@@ -405,6 +405,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter.'**
   String get favoritesEmpty;
+
+  /// No description provided for @listenEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen in English'**
+  String get listenEnglish;
+
+  /// No description provided for @noEnglishVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No English voice is installed on this phone yet, so the chapter cannot be read aloud.'**
+  String get noEnglishVoice;
+
+  /// No description provided for @installVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the speech settings and download an English voice. This needs internet once; after that, audio works offline.'**
+  String get installVoiceHint;
+
+  /// No description provided for @openSpeechSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open speech settings'**
+  String get openSpeechSettings;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @previousVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous verse'**
+  String get previousVerse;
+
+  /// No description provided for @nextVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'Next verse'**
+  String get nextVerse;
+
+  /// No description provided for @verseProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Verse {number} of {total}'**
+  String verseProgress(int number, int total);
 }
 
 class _AppLocalizationsDelegate

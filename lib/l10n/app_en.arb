@@ -87,5 +87,24 @@
   "addBookmark": "Bookmark this chapter",
   "removeBookmark": "Remove bookmark",
   "bookmarkedChapters": "Bookmarked chapters",
-  "favoritesEmpty": "Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter."
+  "favoritesEmpty": "Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter.",
+  "listenEnglish": "Listen in English",
+  "noEnglishVoice": "No English voice is installed on this phone yet, so the chapter cannot be read aloud.",
+  "installVoiceHint": "Open the speech settings and download an English voice. This needs internet once; after that, audio works offline.",
+  "openSpeechSettings": "Open speech settings",
+  "play": "Play",
+  "pause": "Pause",
+  "previousVerse": "Previous verse",
+  "nextVerse": "Next verse",
+  "verseProgress": "Verse {number} of {total}",
+  "@verseProgress": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

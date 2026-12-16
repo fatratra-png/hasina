@@ -50,5 +50,14 @@
   "addBookmark": "Marihio ity toko ity",
   "removeBookmark": "Esory ny marika",
   "bookmarkedChapters": "Toko voamarika",
-  "favoritesEmpty": "Mbola tsy misy voatahiry. Tsindrio ny fo amin’ny hira iray, na ny marika amin’ny toko iray ao amin’ny Baiboly."
+  "favoritesEmpty": "Mbola tsy misy voatahiry. Tsindrio ny fo amin’ny hira iray, na ny marika amin’ny toko iray ao amin’ny Baiboly.",
+  "listenEnglish": "Henoy amin’ny teny anglisy",
+  "noEnglishVoice": "Mbola tsy misy feo anglisy ao amin’ity finday ity, ka tsy azo vakiana mafy ny toko.",
+  "installVoiceHint": "Sokafy ny fikirana momba ny feo ary alaivo ny feo anglisy. Mila Internet indray mandeha monja izany; aorian’izay dia mandeha na tsy misy Internet aza ny feo.",
+  "openSpeechSettings": "Sokafy ny fikirana momba ny feo",
+  "play": "Alefa",
+  "pause": "Ajanony",
+  "previousVerse": "Andininy teo aloha",
+  "nextVerse": "Andininy manaraka",
+  "verseProgress": "Andininy {number} amin’ny {total}"
 }

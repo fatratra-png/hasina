@@ -178,4 +178,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get favoritesEmpty =>
       'Nothing saved yet. Tap the heart on a hymn, or the bookmark on a Bible chapter.';
+
+  @override
+  String get listenEnglish => 'Listen in English';
+
+  @override
+  String get noEnglishVoice =>
+      'No English voice is installed on this phone yet, so the chapter cannot be read aloud.';
+
+  @override
+  String get installVoiceHint =>
+      'Open the speech settings and download an English voice. This needs internet once; after that, audio works offline.';
+
+  @override
+  String get openSpeechSettings => 'Open speech settings';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get previousVerse => 'Previous verse';
+
+  @override
+  String get nextVerse => 'Next verse';
+
+  @override
+  String verseProgress(int number, int total) {
+    return 'Verse $number of $total';
+  }
 }

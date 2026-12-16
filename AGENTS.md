@@ -11,7 +11,8 @@ Current phase: **Phase 2, design system and UI prototype** (resumed 2026-12-15).
 Phase 2 status:
 - Done: fonts and Papicons (#6), Settings with persisted accessibility preferences (#7), Home (#8), Bible books/chapters/parallel reader (#9), Hymn library/reader/full screen (#10).
 - Done on 2026-12-15: Apple-style redesign of every screen (#12–#18), owner's logo (#13), Favorites with saved hymns and bookmarked chapters (user database).
-- Remaining: English audio player screen. Favorites still lacks favorite verses, notes, history and programs. Then Phase 3 (Bible import: Mg1865 zText module, eBible LSG/WEB, versification mapping).
+- Done on 2026-12-16: English audio player (flutter_tts, opened from the reader; explains and opens the TTS settings when no English voice is installed).
+- Remaining in Phase 2: favorite verses, notes, history and programs in Favorites. Then Phase 3 (Bible import: Mg1865 zText module, eBible LSG/WEB, versification mapping).
 - Not yet tested on a physical device; screens were checked through widget-test renders.
 
 ## Non-negotiables

@@ -256,6 +256,13 @@ class ReaderScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text('${book.name(lang)} $chapter'),
         actions: [
+          IconButton(
+            tooltip: AppLocalizations.of(context).listenEnglish,
+            style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => context.go('/bible/${book.id}/$chapter/audio'),
+            icon: const HasinaIcon(HasinaIcons.volume),
+          ),
+          const SizedBox(width: 4),
           SaveButton(
             favorite: ChapterBookmark(book.id, chapter),
             icon: HasinaIcons.bookmark,
